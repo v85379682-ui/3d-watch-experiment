@@ -938,10 +938,10 @@ function getLayerLocalBounds(root){
   return bounds;
 }
 
-function calculateExplodedLayerTargets(){
+function calculateExplodedLayerTargets(order){
   let nextFront=BASE_LAYER_Z+EXPLODE_START;
 
-  for(const group of layers){
+  for(const group of order){
     const bounds=getLayerLocalBounds(group);
     if(bounds.isEmpty())continue;
 
@@ -951,7 +951,17 @@ function calculateExplodedLayerTargets(){
   }
 }
 
-calculateExplodedLayerTargets();
+const explodedOrder=[
+  dialLayer,
+  indexLayer,
+  subdialLayer,
+  dateLayer,
+  handsLayer,
+  pinLayer,
+  crystalLayer,
+  bezelLayer
+];
+calculateExplodedLayerTargets(explodedOrder);
 
 function updateHands(now){
   const date=new Date();
@@ -980,7 +990,7 @@ function setExploded(value){
   exploded=value;
   isAnimating=true;
   controls.autoRotate=false;
-  const ordered=[bezelLayer,crystalLayer,dialLayer,indexLayer,subdialLayer,dateLayer,handsLayer,pinLayer];
+  const ordered=explodedOrder;
   ordered.forEach((group,index)=>{
     const target=value?group.userData.explodedZ:BASE_LAYER_Z;
     animateLayer(group,target,index);
