@@ -219,11 +219,11 @@ function subdivideGeometry(source) {
         [i, i + 1, 0.5], [i + 1, i + 2, 0.5], [i, i + 2, 0.5]
       ];
 
-      for (const [name, attribute] of attributes) {
-        const target = outputArrays.get(name);
-        const itemSize = attribute.itemSize;
-        const input = attribute.array;
-        for (const [a, b, t] of vertices) {
+      for (const [a, b, t] of vertices) {
+        for (const [name, attribute] of attributes) {
+          const target = outputArrays.get(name);
+          const itemSize = attribute.itemSize;
+          const input = attribute.array;
           const baseA = a * itemSize;
           const baseB = b * itemSize;
           const baseOut = outputVertex * itemSize;
@@ -237,8 +237,8 @@ function subdivideGeometry(source) {
             target[baseOut + 1] = ny / length;
             target[baseOut + 2] = nz / length;
           }
-          outputVertex++;
         }
+        outputVertex++;
       }
     }
 
@@ -316,6 +316,9 @@ function increaseMeshDensity(root, minimum = 200000) {
   return getTriangleCount(root);
 }
 
+let initialCameraPosition = new THREE.Vector3();
+let initialCameraTarget = new THREE.Vector3();
+
 function fitModel(root) {
   const box = new THREE.Box3().setFromObject(root);
   const center = box.getCenter(new THREE.Vector3());
@@ -337,6 +340,8 @@ function fitModel(root) {
   controls.minDistance = span * 1.12;
   controls.maxDistance = span * 4.8;
   controls.update();
+  initialCameraPosition.copy(camera.position);
+  initialCameraTarget.copy(controls.target);
 }
 
 function showError(message) {
@@ -398,10 +403,17 @@ rotateButton.addEventListener('click', () => {
 });
 
 resetButton.addEventListener('click', () => {
-  controls.reset();
   controls.autoRotate = true;
   isRotating = true;
   rotateButton.textContent = 'Pause rotation';
+  animate(camera.position, {
+    x: initialCameraPosition.x,
+    y: initialCameraPosition.y,
+    z: initialCameraPosition.z,
+    duration: 900,
+    ease: 'inOutCubic'
+  });
+  controls.target.copy(initialCameraTarget);
   if (window.watchModel) {
     animate(window.watchModel, {
       rotateX: -90,
