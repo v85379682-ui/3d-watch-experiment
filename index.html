@@ -3,112 +3,746 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080a0d">
-<title>ATELIER — Mechanical Watch</title>
+<meta name="theme-color" content="#090b0d">
+<meta name="description" content="ATELIER — интерактивная 3D-модель механических часов.">
+<title>ATELIER — Mechanical Watch / 001</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap');
-:root{color-scheme:dark;--bg:#080a0d;--muted:#89919c;--line:rgba(255,255,255,.13);--gold:#c8a878}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:#f2f0eb;font-family:Manrope,Arial,sans-serif}body{overflow-x:hidden}
-.page{min-height:100vh;position:relative;isolation:isolate;background:radial-gradient(ellipse at 55% 44%,#20252a 0,#101419 35%,#080a0d 73%)}
-.page:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
-header{height:82px;padding:0 5.5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:3}
-.brand{font-size:12px;letter-spacing:.28em;font-weight:700}.brand span{color:var(--gold)}.edition,.mono{font:10px 'DM Mono',monospace;letter-spacing:.17em;color:var(--muted);text-transform:uppercase}
-main{max-width:1440px;margin:auto;padding:5.5vh 5.5vw 40px;display:grid;grid-template-columns:minmax(280px,.82fr) minmax(440px,1.25fr);gap:2vw;align-items:center;min-height:calc(100vh - 82px)}
-.copy{position:relative;z-index:2;padding:30px 0}.eyebrow{color:var(--gold);font:11px 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
-h1{font-size:clamp(42px,6vw,84px);line-height:.98;letter-spacing:-.065em;font-weight:400;margin:25px 0 22px}h1 em{font-style:normal;color:#bca17a}.desc{max-width:390px;color:#a2a8ae;font-size:14px;line-height:1.85;font-weight:300}
-.actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}.btn{height:48px;padding:0 19px;border:1px solid var(--line);background:transparent;color:#eee;font:11px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.25s}.btn.primary{background:#c8a878;color:#111;border-color:#c8a878}.btn:hover{transform:translateY(-2px);border-color:var(--gold)}.btn:focus-visible{outline:2px solid white;outline-offset:4px}
-.hint{display:flex;align-items:center;gap:10px;margin-top:42px;color:#727b84;font:10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}.mouse{width:17px;height:25px;border:1px solid #69727c;border-radius:12px;position:relative}.mouse:after{content:"";position:absolute;width:2px;height:5px;background:var(--gold);top:5px;left:7px;border-radius:2px;animation:scroll 1.4s infinite}@keyframes scroll{to{transform:translateY(7px);opacity:0}}
-.stage{height:min(72vh,720px);min-height:460px;position:relative;cursor:grab}.stage:active{cursor:grabbing}#scene{width:100%;height:100%;display:block;outline:none}.stage:after{content:"";position:absolute;inset:7% 4%;border:1px solid rgba(255,255,255,.045);pointer-events:none}
-.stage-label{position:absolute;z-index:2;left:7%;top:8%;font:10px 'DM Mono',monospace;letter-spacing:.16em;color:#777f89}.stage-label b{display:block;color:#d9d4ca;font-weight:400;margin-top:7px}
-.spec{position:absolute;right:6%;bottom:8%;z-index:2;text-align:right;font:10px 'DM Mono',monospace;letter-spacing:.13em;color:#77818a;line-height:2}.spec strong{color:#c8a878;font-weight:400}
-footer{padding:0 5.5vw 24px;display:flex;justify-content:space-between;color:#59616a;font:9px 'DM Mono',monospace;letter-spacing:.15em;text-transform:uppercase}
-@media(max-width:850px){main{grid-template-columns:1fr;gap:0;padding-top:42px}.copy{padding:15px 0 0}.stage{height:55vh;min-height:360px;grid-row:2}.desc{max-width:520px}.hint{margin-top:22px}footer{padding-top:12px}}
-@media(max-width:520px){header{height:66px;padding:0 6vw}.edition{font-size:8px}main{padding:34px 6vw 10px}h1{font-size:52px}.stage{min-height:320px;height:43vh}.actions{gap:8px}.btn{padding:0 13px;font-size:9px}.stage-label{left:3%;top:5%}.spec{right:3%;bottom:5%}footer{padding:0 6vw 18px;font-size:8px}}
+:root{color-scheme:dark;--bg:#090b0d;--paper:#e9e7e1;--muted:#8b9299;--line:rgba(235,231,220,.13);--gold:#c7a878;--gold-light:#e1c99f}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--paper);font-family:Manrope,Arial,sans-serif}
+body{overflow-x:hidden}
+button{font:inherit}
+.page{min-height:100vh;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 70% 46%,#22292e 0,#151a1e 28%,#0b0e11 60%,#090b0d 100%)}
+.page:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.19;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(to bottom,black,transparent 92%)}
+.page:after{content:"";position:absolute;z-index:-1;inset:auto -20% -43% 25%;height:65%;background:radial-gradient(ellipse,rgba(157,176,190,.11),transparent 67%);pointer-events:none}
+header{height:84px;padding:0 5.4vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5}
+.brand{font-size:12px;letter-spacing:.3em;font-weight:700}.brand i{font-style:normal;color:var(--gold)}
+.edition,.mono{font:10px "DM Mono",monospace;letter-spacing:.17em;color:var(--muted);text-transform:uppercase}
+.header-right{display:flex;align-items:center;gap:26px}
+.live{display:flex;align-items:center;gap:8px;color:#a9b4ae;font:9px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.live:before{content:"";width:6px;height:6px;background:#91aa8f;border-radius:50%;box-shadow:0 0 12px rgba(145,170,143,.65)}
+main{width:min(1480px,100%);margin:auto;padding:4.7vh 5.4vw 28px;display:grid;grid-template-columns:minmax(290px,.82fr) minmax(480px,1.28fr);gap:2.4vw;align-items:center;min-height:calc(100vh - 125px)}
+.copy{position:relative;z-index:3;padding:26px 0 34px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font:10px "DM Mono",monospace;letter-spacing:.22em;text-transform:uppercase}
+.eyebrow:before{content:"";display:block;width:30px;height:1px;background:var(--gold)}
+h1{font-size:clamp(48px,6.2vw,92px);font-weight:400;letter-spacing:-.075em;line-height:.94;margin:27px 0 22px}
+h1 em{font-style:normal;color:#c7aa7e}
+.desc{max-width:395px;color:#a2a9ae;font-size:13px;line-height:1.95;font-weight:300}
+.meta{display:flex;gap:24px;margin-top:29px}
+.meta div{display:grid;gap:6px}.meta b{font:11px "DM Mono",monospace;color:#e5e0d5;font-weight:400;letter-spacing:.06em}.meta span{font:9px "DM Mono",monospace;color:#737d85;letter-spacing:.13em;text-transform:uppercase}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.btn{height:48px;padding:0 18px;border:1px solid rgba(220,215,204,.22);background:rgba(255,255,255,.015);color:#eeeae2;font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .25s,border-color .25s,transform .25s,color .25s}
+.btn.primary{background:linear-gradient(135deg,#ddc49a,#b89564);border-color:#c7a878;color:#171613}
+.btn:hover{transform:translateY(-2px);border-color:var(--gold-light);background-color:rgba(255,255,255,.06)}
+.btn.primary:hover{background:linear-gradient(135deg,#ecd7b2,#c5a477)}
+.btn:focus-visible{outline:2px solid white;outline-offset:4px}
+.hint{display:flex;align-items:center;gap:11px;margin-top:37px;color:#75808a;font:9px "DM Mono",monospace;letter-spacing:.13em;text-transform:uppercase}
+.mouse{width:16px;height:23px;border:1px solid #73808a;border-radius:11px;position:relative}
+.mouse:after{content:"";position:absolute;width:2px;height:5px;background:var(--gold);top:4px;left:6px;border-radius:2px;animation:scrollmark 1.5s infinite}
+@keyframes scrollmark{to{transform:translateY(7px);opacity:0}}
+.stage-wrap{position:relative;min-width:0}
+.stage{height:min(76vh,760px);min-height:520px;position:relative;cursor:grab;touch-action:pan-y}
+.stage:active{cursor:grabbing}
+#scene{width:100%;height:100%;display:block;outline:none}
+.stage-frame{position:absolute;inset:5% 3%;border:1px solid rgba(255,255,255,.055);pointer-events:none}
+.stage-frame:before,.stage-frame:after{content:"";position:absolute;width:34px;height:34px;border-color:rgba(199,168,120,.56);border-style:solid}
+.stage-frame:before{left:-1px;top:-1px;border-width:1px 0 0 1px}
+.stage-frame:after{right:-1px;bottom:-1px;border-width:0 1px 1px 0}
+.stage-label{position:absolute;left:7%;top:7%;z-index:2;font:9px "DM Mono",monospace;letter-spacing:.18em;color:#77818a;text-transform:uppercase;pointer-events:none}
+.stage-label b{display:block;color:#ddd8ce;font-weight:400;margin-top:8px;letter-spacing:.12em}
+.stage-spec{position:absolute;right:7%;bottom:8%;z-index:2;text-align:right;font:9px/2 "DM Mono",monospace;letter-spacing:.13em;color:#7b858d;pointer-events:none}
+.stage-spec strong{color:var(--gold-light);font-weight:400}
+.stage-caption{position:absolute;left:7%;bottom:8%;font:9px "DM Mono",monospace;letter-spacing:.15em;color:#6f7982;text-transform:uppercase;pointer-events:none}
+.controls-note{display:flex;align-items:center;justify-content:space-between;padding:0 4.2%;margin-top:-4px;color:#67717a;font:9px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.controls-note span:last-child{color:#9c896c}
+footer{max-width:1480px;margin:auto;padding:8px 5.4vw 24px;display:flex;justify-content:space-between;color:#59626a;font:9px "DM Mono",monospace;letter-spacing:.15em;text-transform:uppercase}
+.webgl-error{position:absolute;inset:20% 12%;z-index:4;padding:24px;border:1px solid var(--line);background:#111619;color:#e9e7e1;line-height:1.7;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:900px){
+ main{grid-template-columns:1fr;gap:0;padding-top:34px;min-height:auto}
+ .copy{padding:16px 0 0;max-width:680px}
+ .desc{max-width:560px}
+ .stage{height:62vh;min-height:430px;max-height:650px}
+ .stage-wrap{grid-row:2}
+ .hint{margin-top:24px}
+ footer{padding-top:15px}
+}
+@media(max-width:560px){
+ header{height:68px;padding:0 6vw}.header-right{gap:0}.edition{font-size:8px}
+ main{padding:28px 6vw 12px}
+ h1{font-size:clamp(49px,14vw,70px);margin:22px 0 17px}
+ .desc{font-size:12px;line-height:1.8}
+ .meta{gap:18px;margin-top:22px}
+ .actions{margin-top:26px;gap:8px}.btn{height:44px;padding:0 12px;font-size:8px}
+ .stage{height:53vh;min-height:350px;max-height:460px}
+ .stage-label{left:5%;top:6%}.stage-spec{right:5%;bottom:6%}.stage-caption{left:5%;bottom:6%}
+ .controls-note{font-size:8px;padding:0 2%}
+ footer{padding:0 6vw 18px;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <div class="page">
-<header><div class="brand">A<span>—</span>TELIER / 09</div><div class="edition">HOROLOGY OBJECTS &nbsp;·&nbsp; No. 001</div></header>
+<header>
+  <div class="brand">A<i>—</i>TELIER / 09</div>
+  <div class="header-right"><div class="live">Interactive object</div><div class="edition">HOROLOGY STUDY &nbsp;·&nbsp; 001</div></div>
+</header>
 <main>
-<section class="copy">
-<div class="eyebrow">Anatomy of time</div>
-<h1>Time,<br><em>disassembled.</em></h1>
-<p class="desc">A study of precision, proportion and mechanical beauty. Rotate the object to explore its silhouette — then separate the components and discover what lives beneath the surface.</p>
-<div class="actions"><button class="btn primary" id="explode">Explode the movement ↗</button><button class="btn" id="reset">Assemble</button></div>
-<div class="hint"><span class="mouse"></span> Drag to rotate · Scroll to zoom</div>
-</section>
-<section class="stage" aria-label="Интерактивная трёхмерная модель механических часов">
-<div class="stage-label">OBJECT / 001<b>CHRONOGRAPH AUTOMATIC</b></div>
-<canvas id="scene" tabindex="0"></canvas>
-<div class="spec">CASE / <strong>42 MM</strong><br>CALIBRE / <strong>AT—09</strong><br>FINISH / <strong>BRUSHED STEEL</strong></div>
-</section>
+  <section class="copy">
+    <div class="eyebrow">Anatomy of time / 01</div>
+    <h1>Built for<br><em>every second.</em></h1>
+    <p class="desc">A mechanical chronograph, studied down to its smallest surfaces. Turn the case, follow the reflections, and separate the construction into its individual layers.</p>
+    <div class="meta">
+      <div><b>42.0 MM</b><span>CASE DIAMETER</span></div>
+      <div><b>316L STEEL</b><span>CASE MATERIAL</span></div>
+      <div><b>AT—09</b><span>CALIBRE STUDY</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="explode" type="button">Disassemble the watch ↗</button>
+      <button class="btn" id="reset" type="button">Reassemble</button>
+    </div>
+    <div class="hint"><span class="mouse"></span> Drag to rotate 360° · Scroll to zoom</div>
+  </section>
+
+  <section class="stage-wrap" aria-label="Интерактивные 3D-часы">
+    <div class="stage" id="stage">
+      <div class="stage-label">OBJECT / 001<b>CHRONOGRAPH AUTOMATIC</b></div>
+      <canvas id="scene" tabindex="0" aria-label="Трёхмерная модель часов. Перетаскивайте для вращения."></canvas>
+      <div class="stage-frame"></div>
+      <div class="stage-caption">Steel · Sapphire · Automatic</div>
+      <div class="stage-spec">FRONT / BACK<br>FINISH / <strong>BRUSHED & POLISHED</strong><br>VIEW / <strong>REAL-TIME 3D</strong></div>
+      <div class="webgl-error" id="webglError" hidden>Не удалось запустить 3D-сцену. Попробуй открыть страницу в актуальном Chrome или Edge и включить аппаратное ускорение.</div>
+    </div>
+    <div class="controls-note"><span>Interactive product study</span><span id="stateLabel">Assembly / complete</span></div>
+  </section>
 </main>
 <footer><span>ATELIER — Independent horology</span><span>Designed to be explored</span></footer>
 </div>
+
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "animejs": "https://cdn.jsdelivr.net/npm/animejs@5.1.0/+esm",
+    "animejs/adapters/three": "https://cdn.jsdelivr.net/npm/animejs@5.1.0/dist/modules/adapters/three.js"
+  }
+}
 </script>
 <script type="module">
 import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {gsap} from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js';
-const canvas=document.querySelector('#scene');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(33,1,.1,100);camera.position.set(5.8,4.2,7.6);
-const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=5;controls.maxDistance=12;controls.autoRotate=true;controls.autoRotateSpeed=.55;controls.target.set(0,0,0);
-scene.add(new THREE.HemisphereLight(0xdce7f3,0x28201a,2.1));
-const key=new THREE.DirectionalLight(0xffe3bd,4.2);key.position.set(4,7,5);scene.add(key);
-const rim=new THREE.DirectionalLight(0x7ca5d1,3);rim.position.set(-5,2,-4);scene.add(rim);
-const fill=new THREE.PointLight(0xffffff,18,15);fill.position.set(1,-3,4);scene.add(fill);
-const root=new THREE.Group();scene.add(root);
-const parts=[];
-const steel=new THREE.MeshStandardMaterial({color:0x9da6ae,metalness:.92,roughness:.24});
-const bright=new THREE.MeshStandardMaterial({color:0xe0e2df,metalness:.95,roughness:.16});
-const dark=new THREE.MeshStandardMaterial({color:0x20272d,metalness:.8,roughness:.28});
-const gold=new THREE.MeshStandardMaterial({color:0xc6a16c,metalness:.86,roughness:.22});
-const dialMat=new THREE.MeshStandardMaterial({color:0x111820,metalness:.5,roughness:.34});
-const lume=new THREE.MeshStandardMaterial({color:0xe8dfc7,metalness:.25,roughness:.3,emissive:0x292316});
-function addPart(mesh,name,offset){mesh.name=name;mesh.userData.home=mesh.position.clone();mesh.userData.offset=new THREE.Vector3(...offset);root.add(mesh);parts.push(mesh);return mesh}
-function cylinder(r1,r2,depth,mat,radial=96){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,depth,radial),mat);m.rotation.x=Math.PI/2;return m}
-function torus(r,t,mat){return new THREE.Mesh(new THREE.TorusGeometry(r,t,16,100),mat)}
-// Main case and layered bezel
-addPart(cylinder(2.02,2.02,.42,steel), 'steel case',[0,0,.8]);
-addPart(cylinder(1.88,1.88,.12,dark), 'caseback',[0,0,-.85]);
-addPart(cylinder(1.91,1.91,.12,bright), 'bezel',[0,0,1.15]);
-const bezelRing=torus(1.84,.055,gold);bezelRing.position.z=1.23;addPart(bezelRing,'bezel ring',[0,0,1.55]);
-const crystal=cylinder(1.79,1.79,.035,new THREE.MeshPhysicalMaterial({color:0xb9d4e2,metalness:.1,roughness:.06,transparent:true,opacity:.16,clearcoat:1}));crystal.position.z=1.31;addPart(crystal,'sapphire crystal',[0,0,1.95]);
-const dial=cylinder(1.75,1.75,.075,dialMat);dial.position.z=1.34;addPart(dial,'dial',[0,0,2.25]);
-// Dial rings
-const inner=torus(1.56,.012,steel);inner.position.z=1.4;addPart(inner,'chapter ring',[0,0,2.5]);
-for(let i=0;i<60;i++){const a=i/60*Math.PI*2;const major=i%5===0;const mark=new THREE.Mesh(new THREE.BoxGeometry(major?.055:.018,major?.19:.075,.025),major?gold:bright);mark.position.set(Math.sin(a)*(major?1.57:1.61),Math.cos(a)*(major?1.57:1.61),1.405);mark.rotation.z=-a;addPart(mark,'minute marker',[Math.sin(a)*.18,Math.cos(a)*.18,.1]);}
-for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const idx=new THREE.Mesh(new THREE.BoxGeometry(.075,.22,.045),gold);idx.position.set(Math.sin(a)*1.39,Math.cos(a)*1.39,1.44);idx.rotation.z=-a;addPart(idx,'hour index',[Math.sin(a)*.32,Math.cos(a)*.32,.18]);}
-function hand(length,width,mat,z,angle){const g=new THREE.Group();const shaft=new THREE.Mesh(new THREE.BoxGeometry(width,length,.035),mat);shaft.position.y=length*.36;g.add(shaft);g.position.z=z;g.rotation.z=angle;addPart(g,'watch hand',[0,0,.65]);return g}
-hand(1.08,.055,bright,1.49,.5);hand(.78,.085,gold,1.53,-1.0);hand(1.48,.018,new THREE.MeshStandardMaterial({color:0xb34f3f,metalness:.7,roughness:.3}),1.56,2.4);
-const pin=new THREE.Mesh(new THREE.CylinderGeometry(.105,.105,.1,32),gold);pin.rotation.x=Math.PI/2;pin.position.z=1.58;addPart(pin,'central pin',[0,0,.7]);
-// Subdials
-for(const [x,y] of [[-.65,.52],[.65,.52],[0,-.65]]){const sub=cylinder(.34,.34,.025,steel,48);sub.position.set(x,y,1.43);addPart(sub,'subdial',[x*.3,y*.3,.4]);const ring=torus(.29,.014,gold);ring.position.set(x,y,1.46);addPart(ring,'subdial ring',[x*.3,y*.3,.45]);const needle=new THREE.Mesh(new THREE.BoxGeometry(.018,.23,.018),bright);needle.position.set(x,y+.1,1.49);addPart(needle,'subdial hand',[x*.3,y*.3,.55]);}
-// Crown and pushers
-const crown=cylinder(.22,.22,.42,bright,48);crown.position.set(2.18,0,0);crown.rotation.z=Math.PI/2;addPart(crown,'winding crown',[.6,0,0]);
-for(const y of [-.48,.48]){const p=cylinder(.105,.105,.36,gold,32);p.position.set(2.1,y,0);p.rotation.z=Math.PI/2;addPart(p,'chronograph pusher',[.55,y*.6,.12]);}
-// Bracelet links top and bottom, individual pieces
-for(const sign of [-1,1]){for(let i=0;i<7;i++){const y=sign*(2.12+i*.34);for(let lane=-1;lane<=1;lane++){const link=new THREE.Mesh(new THREE.BoxGeometry(lane===0?.55:.38,.3,.2),lane===0?steel:bright);link.position.set(lane*.43,y,0);link.rotation.x=sign*.08;addPart(link,'bracelet link',[lane*.12,sign*(.3+i*.06),.08]);}}}
-// Back movement plate + visible gears behind the case
-const movement=cylinder(1.3,1.3,.07,dark);movement.position.z=-1.15;addPart(movement,'movement plate',[0,0,-1.5]);
-for(let i=0;i<7;i++){const a=i/7*Math.PI*2;const x=Math.cos(a)*.77,y=Math.sin(a)*.77;const gear=torus(.22+(i%2)*.055,.045,i%2?gold:bright);gear.position.set(x,y,-1.22);addPart(gear,'escapement gear',[x*.5,y*.5,-1.8]);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.09,24),steel);hub.rotation.x=Math.PI/2;hub.position.set(x,y,-1.19);addPart(hub,'gear axle',[x*.5,y*.5,-1.7]);}
-const rotor=new THREE.Mesh(new THREE.TorusGeometry(.82,.065,12,70,Math.PI*1.25),gold);rotor.position.z=-1.32;rotor.rotation.z=-.6;addPart(rotor,'automatic rotor',[0,0,-2.05]);
-// Floating dust motes
-const dustGeo=new THREE.BufferGeometry();const dust=[];for(let i=0;i<450;i++)dust.push((Math.random()-.5)*13,(Math.random()-.5)*9,(Math.random()-.5)*8);dustGeo.setAttribute('position',new THREE.Float32BufferAttribute(dust,3));const dustMat=new THREE.PointsMaterial({color:0xcbb58f,size:.012,transparent:true,opacity:.55});const stars=new THREE.Points(dustGeo,dustMat);scene.add(stars);
-let exploded=false;const explodeBtn=document.querySelector('#explode'),resetBtn=document.querySelector('#reset');
-function setExploded(value){exploded=value;controls.autoRotate=!value;parts.forEach((p,i)=>{const target=value?p.userData.home.clone().add(p.userData.offset):p.userData.home;gsap.to(p.position,{x:target.x,y:target.y,z:target.z,duration:1.25,ease:'power3.inOut',delay:value?(i%9)*.018:0,overwrite:true});});explodeBtn.textContent=value?'Movement separated ✓':'Explode the movement ↗';}
-explodeBtn.addEventListener('click',()=>setExploded(!exploded));resetBtn.addEventListener('click',()=>setExploded(false));
-const clock=new THREE.Clock();
-function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
-new ResizeObserver(resize).observe(canvas);resize();
-function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();if(!exploded){const seconds=t*.25;root.rotation.y=Math.sin(seconds)*.045;}controls.update();stars.rotation.y=t*.008;renderer.render(scene,camera);}
-animate();
-window.addEventListener('keydown',e=>{if(e.key==='Escape')setExploded(false);});
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { animate, stagger } from 'animejs';
+import 'animejs/adapters/three';
+
+const canvas = document.querySelector('#scene');
+const stage = document.querySelector('#stage');
+const errorBox = document.querySelector('#webglError');
+let renderer;
+
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+} catch (error) {
+  errorBox.hidden = false;
+  throw error;
+}
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.22;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x0b0e11, 15, 34);
+
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
+camera.position.set(4.1, 3.35, 12.1);
+
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.055;
+controls.minDistance = 7.2;
+controls.maxDistance = 17;
+controls.minPolarAngle = 0.28;
+controls.maxPolarAngle = Math.PI - 0.28;
+controls.enablePan = false;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.34;
+controls.target.set(0, 0, 0);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+const room = new RoomEnvironment();
+scene.environment = pmrem.fromScene(room, 0.04).texture;
+room.dispose();
+pmrem.dispose();
+
+scene.add(new THREE.HemisphereLight(0xe6edf5, 0x24201b, 1.55));
+
+const keyLight = new THREE.DirectionalLight(0xffe4bd, 4.3);
+keyLight.position.set(5, 7, 8);
+scene.add(keyLight);
+
+const stripLight = new THREE.DirectionalLight(0xc4d9ee, 3.0);
+stripLight.position.set(-7, 2, 3);
+scene.add(stripLight);
+
+const rearLight = new THREE.DirectionalLight(0x9bb9dd, 2.2);
+rearLight.position.set(-4, 5, -7);
+scene.add(rearLight);
+
+const softLight = new THREE.PointLight(0xf6e5cb, 24, 24, 2);
+softLight.position.set(1, -5, 5);
+scene.add(softLight);
+
+const watch = new THREE.Group();
+watch.rotation.set(-0.035, -0.09, 0);
+scene.add(watch);
+
+const steel = new THREE.MeshStandardMaterial({ color: 0x929da6, metalness: 0.96, roughness: 0.23 });
+const polished = new THREE.MeshStandardMaterial({ color: 0xe0e4e5, metalness: 0.98, roughness: 0.13 });
+const satin = new THREE.MeshStandardMaterial({ color: 0x626e77, metalness: 0.91, roughness: 0.32 });
+const darkSteel = new THREE.MeshStandardMaterial({ color: 0x20282e, metalness: 0.86, roughness: 0.3 });
+const gold = new THREE.MeshStandardMaterial({ color: 0xc4a16f, metalness: 0.91, roughness: 0.2 });
+const rose = new THREE.MeshStandardMaterial({ color: 0x9e6245, metalness: 0.88, roughness: 0.2 });
+const dialMat = new THREE.MeshStandardMaterial({ color: 0x101923, metalness: 0.43, roughness: 0.43 });
+const subDialMat = new THREE.MeshStandardMaterial({ color: 0x18232c, metalness: 0.58, roughness: 0.35 });
+const handIvory = new THREE.MeshStandardMaterial({ color: 0xe5e1d5, metalness: 0.72, roughness: 0.19 });
+const glassMat = new THREE.MeshPhysicalMaterial({
+  color: 0xe2eff8, metalness: 0.02, roughness: 0.055, transmission: 0.18,
+  thickness: 0.08, ior: 1.46, transparent: true, opacity: 0.17,
+  clearcoat: 1, clearcoatRoughness: 0.06, depthWrite: false, side: THREE.DoubleSide
+});
+const red = new THREE.MeshStandardMaterial({ color: 0xb34b3e, metalness: 0.78, roughness: 0.24 });
+const assemblies = {};
+const assemblyList = [];
+
+function makeAssembly(name) {
+  const group = new THREE.Group();
+  group.name = name;
+  watch.add(group);
+  assemblies[name] = group;
+  assemblyList.push(group);
+  return group;
+}
+
+function cylinderZ(radius, depth, material, segments = 128) {
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, depth, segments), material);
+  mesh.rotation.x = Math.PI / 2;
+  return mesh;
+}
+
+function torusZ(radius, tube, material, radial = 128) {
+  return new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 18, radial), material);
+}
+
+function roundedBox(width, height, depth, radius, material) {
+  return new THREE.Mesh(new RoundedBoxGeometry(width, height, depth, 4, radius), material);
+}
+
+function addCanvasText(parent, text, x, y, width, height, options = {}) {
+  const source = document.createElement('canvas');
+  source.width = 1024;
+  source.height = 512;
+  const ctx = source.getContext('2d');
+  ctx.clearRect(0, 0, source.width, source.height);
+  ctx.fillStyle = options.color || '#e1d4b7';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = options.font || '500 72px Georgia, serif';
+  ctx.fillText(text, 512, 256);
+  const texture = new THREE.CanvasTexture(source);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(width, height), new THREE.MeshBasicMaterial({
+    map: texture, transparent: true, depthWrite: false, side: THREE.DoubleSide
+  }));
+  plane.position.set(x, y, options.z || 0.29);
+  parent.add(plane);
+  return plane;
+}
+
+function gearShape(teeth, rootRadius, tipRadius) {
+  const shape = new THREE.Shape();
+  const step = (Math.PI * 2) / teeth;
+  const vertices = [];
+  for (let i = 0; i < teeth; i++) {
+    const a = i * step;
+    vertices.push([a, rootRadius]);
+    vertices.push([a + step * 0.18, tipRadius]);
+    vertices.push([a + step * 0.43, tipRadius]);
+    vertices.push([a + step * 0.61, rootRadius]);
+  }
+  vertices.forEach(([angle, radius], i) => {
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+    if (i === 0) shape.moveTo(x, y);
+    else shape.lineTo(x, y);
+  });
+  shape.closePath();
+  const bore = new THREE.Path();
+  bore.absarc(0, 0, rootRadius * 0.25, 0, Math.PI * 2, true);
+  shape.holes.push(bore);
+  return shape;
+}
+
+function addGear(parent, x, y, radius, teeth, material, z, rotation = 0) {
+  const r = radius;
+  const geometry = new THREE.ExtrudeGeometry(gearShape(teeth, r * 0.88, r), {
+    depth: 0.045, bevelEnabled: true, bevelSegments: 2, steps: 1,
+    bevelSize: 0.008, bevelThickness: 0.008, curveSegments: 4
+  });
+  const gear = new THREE.Mesh(geometry, material);
+  gear.position.set(x, y, z);
+  gear.rotation.z = rotation;
+  parent.add(gear);
+
+  const hub = cylinderZ(r * 0.2, 0.065, polished, 32);
+  hub.position.set(x, y, z + 0.045);
+  parent.add(hub);
+
+  const pin = cylinderZ(r * 0.075, 0.075, gold, 24);
+  pin.position.set(x, y, z + 0.08);
+  parent.add(pin);
+  return gear;
+}
+
+const caseGroup = makeAssembly('Case / 316L steel');
+const caseBody = cylinderZ(1.72, 0.48, steel, 160);
+caseGroup.add(caseBody);
+const caseTopLip = torusZ(1.68, 0.035, polished);
+caseTopLip.position.z = 0.205;
+caseGroup.add(caseTopLip);
+const caseBackLip = torusZ(1.66, 0.026, satin);
+caseBackLip.position.z = -0.22;
+caseGroup.add(caseBackLip);
+
+for (const sign of [-1, 1]) {
+  const lugShape = new THREE.Shape();
+  lugShape.moveTo(-0.51, sign * 1.24);
+  lugShape.lineTo(-0.43, sign * 2.02);
+  lugShape.lineTo(0.43, sign * 2.02);
+  lugShape.lineTo(0.51, sign * 1.24);
+  lugShape.closePath();
+  const lug = new THREE.Mesh(new THREE.ExtrudeGeometry(lugShape, {
+    depth: 0.31, bevelEnabled: true, bevelSegments: 3, steps: 1,
+    bevelSize: 0.035, bevelThickness: 0.035
+  }), steel);
+  lug.position.z = -0.155;
+  caseGroup.add(lug);
+
+  const lugPin = roundedBox(0.88, 0.075, 0.075, 0.035, polished);
+  lugPin.position.set(0, sign * 1.91, 0.01);
+  caseGroup.add(lugPin);
+}
+
+const bezelGroup = makeAssembly('Bezel / polished steel');
+const bezelBase = cylinderZ(1.655, 0.085, satin, 160);
+bezelBase.position.z = 0.235;
+bezelGroup.add(bezelBase);
+const bezelOuter = torusZ(1.66, 0.062, polished, 160);
+bezelOuter.position.z = 0.275;
+bezelGroup.add(bezelOuter);
+const bezelInner = torusZ(1.575, 0.018, gold, 160);
+bezelInner.position.z = 0.291;
+bezelGroup.add(bezelInner);
+
+for (let i = 0; i < 8; i++) {
+  const angle = (i / 8) * Math.PI * 2;
+  const screw = cylinderZ(0.033, 0.018, darkSteel, 24);
+  screw.position.set(Math.sin(angle) * 1.62, Math.cos(angle) * 1.62, 0.305);
+  bezelGroup.add(screw);
+  const slot = roundedBox(0.04, 0.006, 0.006, 0.002, polished);
+  slot.position.set(screw.position.x, screw.position.y, 0.318);
+  slot.rotation.z = -angle + 0.5;
+  bezelGroup.add(slot);
+}
+
+const dialGroup = makeAssembly('Dial / applied indices');
+const dial = cylinderZ(1.565, 0.055, dialMat, 160);
+dial.position.z = 0.235;
+dialGroup.add(dial);
+const dialTrack = torusZ(1.46, 0.009, satin, 160);
+dialTrack.position.z = 0.269;
+dialGroup.add(dialTrack);
+
+for (let i = 0; i < 60; i++) {
+  const angle = (i / 60) * Math.PI * 2;
+  const major = i % 5 === 0;
+  const marker = roundedBox(major ? 0.045 : 0.018, major ? 0.115 : 0.055, 0.018, 0.008, major ? gold : polished);
+  marker.position.set(Math.sin(angle) * (major ? 1.36 : 1.405), Math.cos(angle) * (major ? 1.36 : 1.405), 0.28);
+  marker.rotation.z = -angle;
+  dialGroup.add(marker);
+}
+
+for (let i = 0; i < 12; i++) {
+  const angle = (i / 12) * Math.PI * 2;
+  const index = roundedBox(0.064, 0.19, 0.035, 0.018, i % 3 === 0 ? gold : polished);
+  index.position.set(Math.sin(angle) * 1.18, Math.cos(angle) * 1.18, 0.292);
+  index.rotation.z = -angle;
+  dialGroup.add(index);
+}
+
+addCanvasText(dialGroup, 'ATELIER', 0, 0.83, 0.72, 0.19, { font: '600 67px Georgia, serif', z: 0.286, color: '#d8c8a8' });
+addCanvasText(dialGroup, 'AUTOMATIC  ·  5 ATM', 0, 0.65, 0.82, 0.085, { font: '500 26px Arial, sans-serif', z: 0.286, color: '#8d9aa2' });
+
+const subDialPositions = [[-0.59, 0.17], [0.59, 0.17], [0, -0.72]];
+for (const [x, y] of subDialPositions) {
+  const sub = cylinderZ(0.265, 0.022, satin, 72);
+  sub.position.set(x, y, 0.285);
+  dialGroup.add(sub);
+  const subFace = cylinderZ(0.232, 0.018, subDialMat, 72);
+  subFace.position.set(x, y, 0.301);
+  dialGroup.add(subFace);
+  const subRing = torusZ(0.238, 0.012, gold, 80);
+  subRing.position.set(x, y, 0.313);
+  dialGroup.add(subRing);
+
+  for (let j = 0; j < 12; j++) {
+    const a = (j / 12) * Math.PI * 2;
+    const tick = roundedBox(0.012, 0.037, 0.008, 0.003, polished);
+    tick.position.set(x + Math.sin(a) * 0.19, y + Math.cos(a) * 0.19, 0.316);
+    tick.rotation.z = -a;
+    dialGroup.add(tick);
+  }
+  const subHand = roundedBox(0.014, 0.145, 0.012, 0.006, handIvory);
+  subHand.position.set(x, y + 0.065, 0.328);
+  subHand.rotation.z = 0.32;
+  dialGroup.add(subHand);
+  const subPin = cylinderZ(0.035, 0.022, gold, 24);
+  subPin.position.set(x, y, 0.34);
+  dialGroup.add(subPin);
+}
+
+const dateFrame = roundedBox(0.29, 0.205, 0.028, 0.025, gold);
+dateFrame.position.set(0.94, -0.28, 0.294);
+dialGroup.add(dateFrame);
+const dateFace = roundedBox(0.245, 0.16, 0.019, 0.018, handIvory);
+dateFace.position.set(0.94, -0.28, 0.315);
+dialGroup.add(dateFace);
+addCanvasText(dialGroup, '18', 0.94, -0.28, 0.19, 0.12, { font: '600 74px Georgia, serif', z: 0.328, color: '#29323a' });
+
+const handsGroup = makeAssembly('Hands / polished metal');
+function createHand(length, width, material, z) {
+  const shape = new THREE.Shape();
+  shape.moveTo(-width * 0.35, -0.19);
+  shape.lineTo(-width * 0.46, 0.02);
+  shape.lineTo(-width * 0.19, length * 0.78);
+  shape.lineTo(0, length);
+  shape.lineTo(width * 0.19, length * 0.78);
+  shape.lineTo(width * 0.46, 0.02);
+  shape.lineTo(width * 0.35, -0.19);
+  shape.closePath();
+  const geometry = new THREE.ExtrudeGeometry(shape, { depth: 0.028, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.009, bevelThickness: 0.006 });
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.position.z = z;
+  handsGroup.add(mesh);
+  return mesh;
+}
+const hourHand = new THREE.Group();
+const minuteHand = new THREE.Group();
+const secondHand = new THREE.Group();
+handsGroup.add(hourHand, minuteHand, secondHand);
+
+function attachHand(target, length, width, material, z) {
+  const geometry = new THREE.Shape();
+  geometry.moveTo(-width * 0.34, -0.16);
+  geometry.lineTo(-width * 0.38, 0.02);
+  geometry.lineTo(-width * 0.16, length * 0.78);
+  geometry.lineTo(0, length);
+  geometry.lineTo(width * 0.16, length * 0.78);
+  geometry.lineTo(width * 0.38, 0.02);
+  geometry.lineTo(width * 0.34, -0.16);
+  geometry.closePath();
+  const mesh = new THREE.Mesh(new THREE.ExtrudeGeometry(geometry, {
+    depth: 0.022, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.007, bevelThickness: 0.006
+  }), material);
+  mesh.position.z = z;
+  target.add(mesh);
+}
+attachHand(hourHand, 0.69, 0.105, gold, 0.322);
+attachHand(minuteHand, 1.02, 0.075, handIvory, 0.35);
+
+const secondsShape = new THREE.Shape();
+secondsShape.moveTo(-0.012, -0.27);
+secondsShape.lineTo(-0.009, 1.23);
+secondsShape.lineTo(0, 1.34);
+secondsShape.lineTo(0.009, 1.23);
+secondsShape.lineTo(0.012, -0.27);
+secondsShape.closePath();
+const secondsNeedle = new THREE.Mesh(new THREE.ShapeGeometry(secondsShape), red);
+secondsNeedle.position.z = 0.379;
+secondHand.add(secondsNeedle);
+const secondsCounter = new THREE.Mesh(new THREE.CircleGeometry(0.085, 40), red);
+secondsCounter.position.y = -0.19;
+secondsCounter.position.z = 0.382;
+secondHand.add(secondsCounter);
+
+const centerWasher = cylinderZ(0.112, 0.045, polished, 48);
+centerWasher.position.z = 0.395;
+handsGroup.add(centerWasher);
+const centerPin = cylinderZ(0.055, 0.052, gold, 40);
+centerPin.position.z = 0.422;
+handsGroup.add(centerPin);
+const centerScrew = cylinderZ(0.018, 0.012, darkSteel, 24);
+centerScrew.position.z = 0.45;
+handsGroup.add(centerScrew);
+
+const glassGroup = makeAssembly('Sapphire / crystal');
+const crystal = new THREE.Mesh(new THREE.CircleGeometry(1.625, 160), glassMat);
+crystal.position.z = 0.348;
+glassGroup.add(crystal);
+const crystalEdge = torusZ(1.622, 0.012, polished, 160);
+crystalEdge.position.z = 0.351;
+glassGroup.add(crystalEdge);
+
+const movementGroup = makeAssembly('Calibre / automatic movement');
+const movementPlate = cylinderZ(1.47, 0.065, darkSteel, 144);
+movementPlate.position.z = -0.285;
+movementGroup.add(movementPlate);
+const movementEdge = torusZ(1.37, 0.018, gold, 144);
+movementEdge.position.z = -0.322;
+movementGroup.add(movementEdge);
+
+addGear(movementGroup, -0.72, 0.48, 0.36, 18, polished, -0.36, 0.08);
+addGear(movementGroup, 0.38, 0.62, 0.29, 16, gold, -0.36, 0.14);
+addGear(movementGroup, 0.78, -0.22, 0.42, 22, polished, -0.36, 0.04);
+addGear(movementGroup, -0.22, -0.68, 0.31, 16, rose, -0.36, 0.12);
+addGear(movementGroup, -0.92, -0.34, 0.2, 12, gold, -0.36, 0.2);
+
+for (const [x, y] of [[-0.72, 0.48], [0.38, 0.62], [0.78, -0.22], [-0.22, -0.68], [-0.92, -0.34]]) {
+  const bridge = roundedBox(0.26, 0.07, 0.035, 0.025, satin);
+  bridge.position.set(x, y, -0.405);
+  bridge.rotation.z = Math.atan2(y, x) + 0.65;
+  movementGroup.add(bridge);
+}
+const rotor = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.075, 16, 100, Math.PI * 1.25), gold);
+rotor.position.set(0.08, -0.08, -0.435);
+rotor.rotation.z = -0.8;
+movementGroup.add(rotor);
+const rotorArm = roundedBox(0.92, 0.105, 0.055, 0.045, polished);
+rotorArm.position.set(0.17, -0.1, -0.44);
+rotorArm.rotation.z = 0.6;
+movementGroup.add(rotorArm);
+const rotorPin = cylinderZ(0.12, 0.075, gold, 40);
+rotorPin.position.set(0.17, -0.1, -0.47);
+movementGroup.add(rotorPin);
+
+const backGroup = makeAssembly('Exhibition caseback');
+const backRing = cylinderZ(1.59, 0.085, steel, 144);
+backRing.position.z = -0.39;
+backGroup.add(backRing);
+const backRim = torusZ(1.42, 0.055, polished, 144);
+backRim.position.z = -0.445;
+backGroup.add(backRim);
+const backGlass = new THREE.Mesh(new THREE.CircleGeometry(1.37, 144), new THREE.MeshPhysicalMaterial({
+  color: 0x9fb6c6, metalness: 0.05, roughness: 0.09, transmission: 0.22,
+  transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide, clearcoat: 1
+}));
+backGlass.position.z = -0.447;
+backGroup.add(backGlass);
+for (let i = 0; i < 6; i++) {
+  const a = (i / 6) * Math.PI * 2;
+  const screw = cylinderZ(0.04, 0.025, gold, 24);
+  screw.position.set(Math.sin(a) * 1.47, Math.cos(a) * 1.47, -0.447);
+  backGroup.add(screw);
+}
+
+const crownGroup = makeAssembly('Crown and pushers');
+const crownBody = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.42, 56), polished);
+crownBody.rotation.z = Math.PI / 2;
+crownBody.position.set(1.83, 0, 0);
+crownGroup.add(crownBody);
+for (let i = 0; i < 9; i++) {
+  const ridge = torusZ(0.177, 0.012, satin, 48);
+  ridge.rotation.y = Math.PI / 2;
+  ridge.position.set(1.67 + i * 0.04, 0, 0);
+  crownGroup.add(ridge);
+}
+for (const y of [-0.48, 0.48]) {
+  const pusher = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.29, 40), gold);
+  pusher.rotation.z = Math.PI / 2;
+  pusher.position.set(1.82, y, 0.015);
+  crownGroup.add(pusher);
+  const cap = cylinderZ(0.105, 0.04, polished, 40);
+  cap.rotation.y = Math.PI / 2;
+  cap.position.set(1.98, y, 0.015);
+  crownGroup.add(cap);
+}
+
+function makeBraceletGroup(sign) {
+  const group = makeAssembly(sign > 0 ? 'Upper bracelet' : 'Lower bracelet');
+  const widths = [0.31, 0.34, 0.31];
+  const xOffsets = [-0.335, 0, 0.335];
+  for (let i = 0; i < 5; i++) {
+    const y = sign * (1.78 + i * 0.315);
+    for (let lane = 0; lane < 3; lane++) {
+      const material = lane === 1 ? polished : steel;
+      const link = roundedBox(widths[lane], 0.285, 0.145, 0.045, material);
+      link.position.set(xOffsets[lane], y, 0.015 - i * i * 0.009);
+      link.rotation.x = sign * i * 0.018;
+      group.add(link);
+      const centre = roundedBox(widths[lane] * 0.62, 0.018, 0.009, 0.004, satin);
+      centre.position.set(xOffsets[lane], y, 0.094 - i * i * 0.009);
+      centre.rotation.x = sign * i * 0.018;
+      group.add(centre);
+    }
+    for (const side of [-1, 1]) {
+      const pin = cylinderZ(0.023, 0.028, gold, 20);
+      pin.position.set(side * 0.52, y, 0.01 - i * i * 0.009);
+      group.add(pin);
+    }
+  }
+  return group;
+}
+makeBraceletGroup(1);
+makeBraceletGroup(-1);
+
+const homeRotations = { x: watch.rotation.x, y: watch.rotation.y, z: watch.rotation.z };
+const explosionTargets = {
+  'Case / 316L steel': [0, 0, 0],
+  'Bezel / polished steel': [0.02, 0.03, 0.72],
+  'Sapphire / crystal': [-0.04, 0.08, 1.28],
+  'Dial / applied indices': [0.03, -0.05, 1.92],
+  'Hands / polished metal': [0.02, 0.02, 2.55],
+  'Calibre / automatic movement': [-0.06, 0.02, -1.15],
+  'Exhibition caseback': [0.02, -0.02, -1.88],
+  'Crown and pushers': [0.9, 0, 0.18],
+  'Upper bracelet': [-0.06, 0.42, 0.02],
+  'Lower bracelet': [0.06, -0.42, 0.02]
+};
+
+let exploded = false;
+let rearView = false;
+const explodeButton = document.querySelector('#explode');
+const resetButton = document.querySelector('#reset');
+const stateLabel = document.querySelector('#stateLabel');
+
+function moveAssembly(group, target, delay = 0) {
+  animate(group, {
+    x: target[0], y: target[1], z: target[2],
+    duration: 1550, delay, ease: 'inOutCubic'
+  });
+}
+
+function setExploded(value) {
+  exploded = value;
+  controls.autoRotate = !value;
+  assemblyList.forEach((group, index) => {
+    const target = value ? explosionTargets[group.name] : [0, 0, 0];
+    moveAssembly(group, target, index * 48);
+  });
+  if (value) {
+    animate(watch, { rotateX: 4, rotateY: rearView ? 180 : -4, duration: 1250, ease: 'inOutSine' });
+    stateLabel.textContent = 'Assembly / separated';
+    explodeButton.textContent = 'Reassemble the watch';
+  } else {
+    animate(watch, { rotateX: homeRotations.x * 180 / Math.PI, rotateY: homeRotations.y * 180 / Math.PI, rotateZ: homeRotations.z * 180 / Math.PI, duration: 1350, ease: 'inOutSine' });
+    stateLabel.textContent = 'Assembly / complete';
+    explodeButton.textContent = 'Disassemble the watch ↗';
+  }
+}
+
+explodeButton.addEventListener('click', () => setExploded(!exploded));
+resetButton.addEventListener('click', () => {
+  if (exploded) setExploded(false);
+  rearView = false;
+  controls.autoRotate = true;
+  controls.target.set(0, 0, 0);
+  camera.position.set(4.1, 3.35, 12.1);
+  controls.update();
+  animate(watch, {
+    rotateX: homeRotations.x * 180 / Math.PI,
+    rotateY: homeRotations.y * 180 / Math.PI,
+    rotateZ: homeRotations.z * 180 / Math.PI,
+    duration: 1150,
+    ease: 'inOutCubic'
+  });
+});
+canvas.addEventListener('dblclick', () => {
+  rearView = !rearView;
+  controls.autoRotate = false;
+  animate(watch, {
+    rotateY: rearView ? 180 : homeRotations.y * 180 / Math.PI,
+    duration: 1900,
+    ease: 'inOutCubic'
+  });
+  stateLabel.textContent = rearView ? 'View / movement' : 'View / dial';
+});
+
+stage.addEventListener('pointerenter', () => {
+  animate(softLight, { x: 2, y: -2, z: 7, duration: 900, ease: 'outSine' });
+});
+stage.addEventListener('pointermove', (event) => {
+  const rect = stage.getBoundingClientRect();
+  const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+  const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+  animate(softLight, { x: nx * 4, y: -ny * 3, duration: 420, ease: 'outSine' });
+});
+
+animate('.eyebrow, h1, .desc, .meta, .actions, .hint', {
+  opacity: [0, 1],
+  y: [18, 0],
+  delay: stagger(95, { start: 120 }),
+  duration: 900,
+  ease: 'outCubic'
+});
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.18, 0.42, 0.9);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+function resize() {
+  const width = Math.max(1, canvas.clientWidth);
+  const height = Math.max(1, canvas.clientHeight);
+  renderer.setSize(width, height, false);
+  composer.setSize(width, height);
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+}
+const resizeObserver = new ResizeObserver(resize);
+resizeObserver.observe(canvas);
+window.addEventListener('resize', resize);
+resize();
+
+const clock = new THREE.Clock();
+function updateClockHands() {
+  const now = new Date();
+  const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
+  const minutes = now.getMinutes() + seconds / 60;
+  const hours = (now.getHours() % 12) + minutes / 60;
+  secondHand.rotation.z = -(seconds / 60) * Math.PI * 2;
+  minuteHand.rotation.z = -(minutes / 60) * Math.PI * 2;
+  hourHand.rotation.z = -(hours / 12) * Math.PI * 2;
+}
+let lastClockUpdate = 0;
+function render() {
+  requestAnimationFrame(render);
+  const elapsed = clock.getElapsedTime();
+  if (elapsed - lastClockUpdate > 0.12) {
+    updateClockHands();
+    lastClockUpdate = elapsed;
+  }
+  controls.update();
+  composer.render();
+}
+render();
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) controls.autoRotate = false;
+  else if (!exploded && !rearView) controls.autoRotate = true;
+});
 </script>
 </body>
 </html>
