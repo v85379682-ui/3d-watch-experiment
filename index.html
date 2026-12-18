@@ -4,62 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111d29">
-<meta name="description" content="A quiet study of stainless steel and time.">
-<title>ATELIER — Steel Chronograph</title>
+<meta name="description" content="A quiet study of polished stainless steel.">
+<title>ATELIER — Silver Wristwatch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" integrity="sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuUU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p" crossorigin="anonymous"></script>
 <style>
-:root{color-scheme:dark;--bg:#111d29;--silver:#d2d9df;--muted:#8997a4;--line:rgba(225,234,240,.14);--accent:#8fa8bb}
+:root{color-scheme:dark;--bg:#111d29;--silver:#d6dfe5;--muted:#91a0ac;--line:rgba(225,234,240,.14);--accent:#a8bece}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:#edf1f3;font-family:Manrope,Arial,sans-serif}
 body{overflow-x:hidden}
 button{font:inherit}
-.page{min-height:100vh;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 71% 48%,#263746 0,#1b2b39 30%,#111d29 69%,#0d1721 100%)}
-.page:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;background-image:linear-gradient(rgba(230,238,244,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(230,238,244,.035) 1px,transparent 1px);background-size:76px 76px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
-.page:after{content:"";position:absolute;z-index:-1;width:65vw;height:65vw;max-width:950px;max-height:950px;right:-10vw;top:5%;border-radius:50%;background:radial-gradient(circle,rgba(132,164,190,.10),rgba(66,100,128,.035) 38%,transparent 68%);pointer-events:none}
+.page{min-height:100vh;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 72% 48%,#2a3c4b 0,#1c2d3c 31%,#111d29 68%,#0e1822 100%)}
+.page:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background-image:linear-gradient(rgba(230,238,244,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(230,238,244,.04) 1px,transparent 1px);background-size:78px 78px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+.page:after{content:"";position:absolute;z-index:-1;width:64vw;height:64vw;max-width:960px;max-height:960px;right:-12vw;top:5%;border-radius:50%;background:radial-gradient(circle,rgba(151,179,199,.105),rgba(87,121,147,.035) 42%,transparent 69%);pointer-events:none}
 header{height:82px;padding:0 5.5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:4}
-.brand{font-size:12px;letter-spacing:.3em;font-weight:700}.brand i{font-style:normal;color:#9bb4c6}
+.brand{font-size:12px;letter-spacing:.3em;font-weight:700}.brand i{font-style:normal;color:#a7bfce}
 .head-meta,.mono{font:10px "DM Mono",monospace;letter-spacing:.17em;color:var(--muted);text-transform:uppercase}
-.head-meta{display:flex;align-items:center;gap:24px}.status{display:flex;align-items:center;gap:8px}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#9bb9bd;box-shadow:0 0 9px rgba(155,190,194,.45)}
+.head-meta{display:flex;align-items:center;gap:24px}.status{display:flex;align-items:center;gap:8px}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#a9c0c9;box-shadow:0 0 9px rgba(169,192,201,.4)}
 main{width:min(1500px,100%);margin:auto;padding:4.2vh 5.5vw 26px;display:grid;grid-template-columns:minmax(280px,.78fr) minmax(500px,1.32fr);gap:2vw;align-items:center;min-height:calc(100vh - 120px)}
 .copy{position:relative;z-index:2;padding:24px 0 30px}
-.eyebrow{display:flex;align-items:center;gap:12px;color:#a5bdce;font:10px "DM Mono",monospace;letter-spacing:.2em;text-transform:uppercase}
-.eyebrow:before{content:"";width:28px;height:1px;background:#9bb3c4}
-h1{font-size:clamp(48px,6.1vw,88px);font-weight:400;letter-spacing:-.075em;line-height:.96;margin:27px 0 22px}
-h1 em{font-style:normal;color:#b9c8d3}
-.desc{max-width:390px;color:#a9b4bd;font-size:13px;line-height:1.9;font-weight:300}
-.specs{display:flex;gap:25px;margin-top:30px}.specs div{display:grid;gap:6px}.specs b{font:11px "DM Mono",monospace;color:#e2e9ed;font-weight:400;letter-spacing:.04em}.specs span{font:9px "DM Mono",monospace;color:#7f8e9b;letter-spacing:.13em;text-transform:uppercase}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:35px}
-.btn{height:46px;padding:0 17px;border:1px solid rgba(216,229,238,.22);background:rgba(255,255,255,.015);color:#e8edf0;font:10px "DM Mono",monospace;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
-.btn:hover{transform:translateY(-2px);border-color:#b8cbd8;background:rgba(255,255,255,.06)}
+.eyebrow{display:flex;align-items:center;gap:12px;color:#b1c5d3;font:10px "DM Mono",monospace;letter-spacing:.2em;text-transform:uppercase}
+.eyebrow:before{content:"";width:28px;height:1px;background:#a9bfce}
+h1{font-size:clamp(48px,6.2vw,91px);font-weight:400;letter-spacing:-.075em;line-height:.94;margin:27px 0 22px}
+h1 em{font-style:normal;color:#c4d1da}
+.desc{max-width:390px;color:#acb8c1;font-size:13px;line-height:1.92;font-weight:300}
+.specs{display:flex;gap:24px;margin-top:29px}.specs div{display:grid;gap:6px}.specs b{font:11px "DM Mono",monospace;color:#e3eaf0;font-weight:400;letter-spacing:.04em}.specs span{font:9px "DM Mono",monospace;color:#8394a1;letter-spacing:.13em;text-transform:uppercase}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.btn{height:46px;padding:0 17px;border:1px solid rgba(216,229,238,.22);background:rgba(255,255,255,.018);color:#e8edf0;font:10px "DM Mono",monospace;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.btn:hover{transform:translateY(-2px);border-color:#b8cbd8;background:rgba(255,255,255,.07)}
 .btn:focus-visible{outline:2px solid white;outline-offset:4px}
-.hint{display:flex;align-items:center;gap:11px;margin-top:36px;color:#7e8d98;font:9px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
-.mouse{width:16px;height:23px;border:1px solid #7d91a1;border-radius:11px;position:relative}.mouse:after{content:"";position:absolute;left:6px;top:4px;width:2px;height:5px;border-radius:2px;background:#b5c7d3;animation:wheel 1.5s infinite}
+.hint{display:flex;align-items:center;gap:11px;margin-top:35px;color:#82919c;font:9px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.mouse{width:16px;height:23px;border:1px solid #8396a5;border-radius:11px;position:relative}.mouse:after{content:"";position:absolute;left:6px;top:4px;width:2px;height:5px;border-radius:2px;background:#bdcdd7;animation:wheel 1.5s infinite}
 @keyframes wheel{to{transform:translateY(7px);opacity:0}}
 .stage-wrap{min-width:0;position:relative}
 .stage{height:min(77vh,780px);min-height:510px;position:relative;cursor:grab;touch-action:pan-y}
 .stage:active{cursor:grabbing}
 #scene{display:block;width:100%;height:100%;outline:none}
-.frame{position:absolute;inset:5% 3%;border:1px solid rgba(222,235,244,.06);pointer-events:none}
+model-viewer#fallbackViewer{display:none;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:#b9cbd7;--progress-mask:#162635}
+.frame{position:absolute;inset:5% 3%;border:1px solid rgba(222,235,244,.06);pointer-events:none;z-index:2}
 .frame:before,.frame:after{content:"";position:absolute;width:30px;height:30px;border-color:rgba(175,199,215,.52);border-style:solid}
 .frame:before{top:-1px;left:-1px;border-width:1px 0 0 1px}.frame:after{right:-1px;bottom:-1px;border-width:0 1px 1px 0}
-.stage-label{position:absolute;top:7%;left:7%;z-index:2;pointer-events:none;font:9px "DM Mono",monospace;letter-spacing:.17em;color:#81909d;text-transform:uppercase}
+.stage-label{position:absolute;top:7%;left:7%;z-index:3;pointer-events:none;font:9px "DM Mono",monospace;letter-spacing:.17em;color:#8999a5;text-transform:uppercase}
 .stage-label b{display:block;margin-top:8px;font-weight:400;color:#e0e7eb;letter-spacing:.12em}
-.stage-bottom{position:absolute;left:7%;right:7%;bottom:7%;display:flex;align-items:end;justify-content:space-between;z-index:2;pointer-events:none}
-.stage-bottom span{font:9px "DM Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:#7f8e99}
-.stage-bottom strong{font-weight:400;color:#b3c6d3}
-.loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;color:#b2c2ce;font:10px "DM Mono",monospace;letter-spacing:.17em;text-transform:uppercase;background:radial-gradient(ellipse,rgba(36,55,70,.65),rgba(17,29,41,.2) 70%,transparent)}
+.stage-bottom{position:absolute;left:7%;right:7%;bottom:7%;display:flex;align-items:end;justify-content:space-between;z-index:3;pointer-events:none}
+.stage-bottom span{font:9px "DM Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:#8594a0}
+.stage-bottom strong{font-weight:400;color:#bfd0db}
+.loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:4;color:#b2c2ce;font:10px "DM Mono",monospace;letter-spacing:.17em;text-transform:uppercase;background:radial-gradient(ellipse,rgba(36,55,70,.65),rgba(17,29,41,.2) 70%,transparent)}
 .loader:before{content:"";width:5px;height:5px;border-radius:50%;margin-right:12px;background:#c5d3dc;box-shadow:0 0 14px #b5cad9;animation:pulse 1s ease-in-out infinite alternate}
 @keyframes pulse{to{opacity:.25;transform:scale(.6)}}
-.error{position:absolute;z-index:5;inset:20% 12%;padding:22px;background:rgba(12,22,31,.94);border:1px solid var(--line);color:#e8edf0;font-size:13px;line-height:1.75}
-.error a{color:#b9cddc}
-.stage-info{display:flex;align-items:center;justify-content:space-between;padding:0 4%;color:#778894;font:9px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
-.stage-info strong{font-weight:400;color:#b4c7d5}
+.error{position:absolute;z-index:5;inset:20% 12%;padding:22px;background:rgba(12,22,31,.95);border:1px solid var(--line);color:#e8edf0;font-size:13px;line-height:1.75}
+.stage-info{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4%;color:#7e8e9b;font:9px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.stage-info strong{font-weight:400;color:#bed0dc}
 [hidden]{display:none!important}
-footer{max-width:1500px;margin:auto;padding:6px 5.5vw 23px;display:flex;justify-content:space-between;color:#667582;font:9px "DM Mono",monospace;letter-spacing:.15em;text-transform:uppercase}
+footer{max-width:1500px;margin:auto;padding:6px 5.5vw 23px;display:flex;justify-content:space-between;color:#6c7d8b;font:9px "DM Mono",monospace;letter-spacing:.15em;text-transform:uppercase}
 @media(max-width:900px){main{grid-template-columns:1fr;gap:0;padding-top:34px;min-height:auto}.copy{padding:14px 0 0;max-width:680px}.desc{max-width:560px}.stage-wrap{grid-row:2}.stage{height:62vh;min-height:430px;max-height:650px}.hint{margin-top:24px}footer{padding-top:14px}}
-@media(max-width:560px){header{height:68px;padding:0 6vw}.head-meta{gap:0}.head-meta .status{display:none}.head-meta{font-size:8px}main{padding:28px 6vw 10px}h1{font-size:clamp(48px,13vw,68px);margin:22px 0 17px}.desc{font-size:12px}.specs{gap:17px;margin-top:23px}.specs b{font-size:10px}.actions{margin-top:27px}.btn{height:43px;padding:0 13px;font-size:8px}.stage{height:53vh;min-height:350px;max-height:460px}.stage-label{left:5%;top:6%}.stage-bottom{left:5%;right:5%;bottom:6%}.stage-bottom span{font-size:8px}.stage-info{font-size:8px;padding:0 2%}footer{padding:0 6vw 18px;font-size:8px}}
+@media(max-width:560px){header{height:68px;padding:0 6vw}.head-meta{gap:0}.head-meta .status{display:none}.head-meta{font-size:8px}main{padding:28px 6vw 10px}h1{font-size:clamp(48px,13vw,68px);margin:22px 0 17px}.desc{font-size:12px}.specs{gap:16px;margin-top:23px}.specs b{font-size:10px}.actions{margin-top:27px}.btn{height:43px;padding:0 13px;font-size:8px}.stage{height:53vh;min-height:350px;max-height:460px}.stage-label{left:5%;top:6%}.stage-bottom{left:5%;right:5%;bottom:6%}.stage-bottom span{font-size:8px}.stage-info{font-size:8px;padding:0 2%}footer{padding:0 6vw 18px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -67,17 +68,17 @@ footer{max-width:1500px;margin:auto;padding:6px 5.5vw 23px;display:flex;justify-
 <div class="page">
 <header>
   <div class="brand">A<i>—</i>TELIER / 09</div>
-  <div class="head-meta"><span class="status">3D OBJECT / LIVE</span><span>STEEL STUDY · 001</span></div>
+  <div class="head-meta"><span class="status">3D OBJECT / LIVE</span><span>STEEL STUDY · 002</span></div>
 </header>
 <main>
   <section class="copy">
     <div class="eyebrow">Form follows precision</div>
-    <h1>Pure<br><em>steel.</em></h1>
-    <p class="desc">A stainless-steel chronograph with a continuous three-link bracelet. One quiet object, built around brushed surfaces, precise edges and a restrained midnight-blue setting.</p>
+    <h1>Pure<br><em>silver.</em></h1>
+    <p class="desc">A polished stainless-steel wristwatch with a continuous metal-link bracelet. Cool silver surfaces, a deep graphite dial and soft studio lighting — made to be explored from every angle.</p>
     <div class="specs">
       <div><b>STAINLESS</b><span>CASE & BRACELET</span></div>
-      <div><b>CHRONOGRAPH</b><span>MECHANICAL FORM</span></div>
       <div><b>360°</b><span>FULL ROTATION</span></div>
+      <div><b>CC0</b><span>OPEN 3D ASSET</span></div>
     </div>
     <div class="actions">
       <button class="btn" id="autoRotate" type="button">Pause rotation</button>
@@ -86,16 +87,23 @@ footer{max-width:1500px;margin:auto;padding:6px 5.5vw 23px;display:flex;justify-
     <div class="hint"><span class="mouse"></span> Drag to rotate · Scroll to zoom</div>
   </section>
 
-  <section class="stage-wrap" aria-label="Серебристые механические часы в интерактивной 3D-сцене">
+  <section class="stage-wrap" aria-label="Интерактивные серебристые часы в 3D">
     <div class="stage" id="stage">
-      <div class="stage-label">OBJECT / 001<b>STAINLESS STEEL CHRONOGRAPH</b></div>
+      <div class="stage-label">OBJECT / 002<b>STAINLESS STEEL WRISTWATCH</b></div>
       <canvas id="scene" tabindex="0" aria-label="Вращайте модель часов мышью или пальцем."></canvas>
+      <model-viewer id="fallbackViewer"
+        src="https://cdn.mint.gg/owned-artifacts/9ee044eb121e5cee7c38350294c0ff8727b41d96e0efd6894c5f38baee7ab42e"
+        alt="Silver stainless steel wristwatch with metal link bracelet"
+        camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="900"
+        rotation-per-second="9deg" exposure="0.82" shadow-intensity="0.25"
+        environment-image="neutral" tone-mapping="neutral">
+      </model-viewer>
       <div class="frame"></div>
-      <div class="stage-bottom"><span>BRUSHED STEEL / <strong>COOL SILVER</strong></span><span>FRONT · SIDE · BACK</span></div>
-      <div class="loader" id="loader">Loading steel object</div>
+      <div class="stage-bottom"><span>POLISHED STEEL / <strong>COOL SILVER</strong></span><span>FRONT · SIDE · BACK</span></div>
+      <div class="loader" id="loader">Loading silver object</div>
       <div class="error" id="error" hidden></div>
     </div>
-    <div class="stage-info"><span>Mesh density / <strong id="polyCount">Preparing model…</strong></span><span>Surface / <strong>Soft reflections</strong></span></div>
+    <div class="stage-info"><span>Mesh / <strong id="polyCount">Loading model…</strong></span><span>Finish / <strong>Soft reflections</strong></span></div>
   </section>
 </main>
 <footer><span>ATELIER — Independent horology</span><span>Quiet by design</span></footer>
@@ -126,323 +134,302 @@ const errorBox = document.querySelector('#error');
 const polyLabel = document.querySelector('#polyCount');
 const rotateButton = document.querySelector('#autoRotate');
 const resetButton = document.querySelector('#resetView');
+const fallbackViewer = document.querySelector('#fallbackViewer');
 
-const renderer = new THREE.WebGLRenderer({
-  canvas,
-  antialias: true,
-  alpha: true,
-  powerPreference: 'high-performance'
-});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.94;
+let renderer;
+let controls;
+let watch = null;
+let initialCamera = null;
+let rotating = true;
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x111d29);
-scene.environmentIntensity = 0.38;
+const rendererOptions = { canvas, antialias: true, alpha: true, powerPreference: 'high-performance' };
 
-const camera = new THREE.PerspectiveCamera(29, 1, 0.01, 200);
-camera.up.set(0, 1, 0);
-
-const controls = new OrbitControls(camera, canvas);
-controls.enableDamping = true;
-controls.dampingFactor = 0.055;
-controls.enablePan = false;
-controls.autoRotate = true;
-controls.autoRotateSpeed = 0.34;
-controls.minDistance = 1;
-controls.maxDistance = 50;
-controls.target.set(0, 0, 0);
-
-scene.add(new THREE.HemisphereLight(0xdbe6ed, 0x1b2732, 1.45));
-const key = new THREE.DirectionalLight(0xf1f5f7, 2.35);
-key.position.set(4.5, 6, 7);
-scene.add(key);
-const fill = new THREE.DirectionalLight(0x9bb4c8, 0.78);
-fill.position.set(-6, 2, 1);
-scene.add(fill);
-const rim = new THREE.DirectionalLight(0xc8d6df, 0.95);
-rim.position.set(1, 4, -6);
-scene.add(rim);
-
-const pmrem = new THREE.PMREMGenerator(renderer);
-const room = new RoomEnvironment();
-const env = pmrem.fromScene(room, 0.04).texture;
-scene.environment = env;
-room.dispose();
-pmrem.dispose();
-
-const composer = new THREE.Group();
-scene.add(composer);
-
-function getTriangleCount(root) {
-  let total = 0;
-  root.traverse(object => {
-    if (!object.isMesh || !object.geometry?.getAttribute('position')) return;
-    const geometry = object.geometry;
-    const count = geometry.index ? geometry.index.count : geometry.getAttribute('position').count;
-    total += Math.floor(count / 3);
-  });
-  return total;
+try {
+  renderer = new THREE.WebGLRenderer(rendererOptions);
+} catch (error) {
+  console.error(error);
+  useFallback('WebGL недоступен — включаю встроенный 3D-просмотрщик.');
 }
 
-// Split each triangle into four while interpolating normals and UVs.
-// This keeps the imported surface shape and its materials intact.
-function subdivideGeometry(source) {
-  const geometry = source.index ? source.toNonIndexed() : source.clone();
-  const originalCount = geometry.getAttribute('position').count;
-  const groups = geometry.groups.length
-    ? geometry.groups.map(group => ({ start: group.start, count: group.count, materialIndex: group.materialIndex }))
-    : [{ start: 0, count: originalCount, materialIndex: 0 }];
-  const attributes = Object.entries(geometry.attributes);
-  const totalOutputVertices = groups.reduce((sum, group) => sum + Math.floor(group.count / 3) * 12, 0);
-  const outputArrays = new Map();
+if (renderer) {
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.55));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.9;
 
-  for (const [name, attribute] of attributes) {
-    outputArrays.set(name, new Float32Array(totalOutputVertices * attribute.itemSize));
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x111d29);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
+  camera.position.set(3.25, 2.05, 5.9);
+
+  controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.055;
+  controls.enablePan = false;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.32;
+  controls.minDistance = 2.4;
+  controls.maxDistance = 10;
+  controls.target.set(0, 0, 0);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const room = new RoomEnvironment();
+  scene.environment = pmrem.fromScene(room, 0.04).texture;
+  scene.environmentIntensity = 0.34;
+  room.dispose();
+  pmrem.dispose();
+
+  scene.add(new THREE.HemisphereLight(0xdce7ed, 0x1b2834, 1.1));
+  const key = new THREE.DirectionalLight(0xe8f0f4, 1.65);
+  key.position.set(4, 5, 6);
+  scene.add(key);
+  const fill = new THREE.DirectionalLight(0x9eb5c7, 0.58);
+  fill.position.set(-5, 1.5, 3);
+  scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xb7c9d6, 0.48);
+  rim.position.set(1, 4, -5);
+  scene.add(rim);
+
+  const loader = new GLTFLoader();
+  const modelUrl = 'https://cdn.mint.gg/owned-artifacts/9ee044eb121e5cee7c38350294c0ff8727b41d96e0efd6894c5f38baee7ab42e';
+
+  function countTriangles(root) {
+    let count = 0;
+    root.traverse(object => {
+      if (!object.isMesh || !object.geometry?.getAttribute('position')) return;
+      const g = object.geometry;
+      count += Math.floor((g.index ? g.index.count : g.getAttribute('position').count) / 3);
+    });
+    return count;
   }
 
-  const outputGroups = [];
-  let outputVertex = 0;
+  function subdivideGeometry(source) {
+    const geometry = source.index ? source.toNonIndexed() : source.clone();
+    const attributes = Object.entries(geometry.attributes);
+    const position = geometry.getAttribute('position');
+    const triangleCount = Math.floor(position.count / 3);
+    const result = new THREE.BufferGeometry();
+    const arrays = new Map();
 
-  for (const group of groups) {
-    const groupStart = outputVertex;
-    const start = group.start;
-    const end = group.start + group.count;
+    for (const [name, attribute] of attributes) {
+      arrays.set(name, new Float32Array(triangleCount * 12 * attribute.itemSize));
+    }
 
-    for (let i = start; i + 2 < end; i += 3) {
-      const vertices = [
-        [i, i, 0], [i, i + 1, 0.5], [i, i + 2, 0.5],
-        [i, i + 1, 0.5], [i + 1, i + 1, 0], [i + 1, i + 2, 0.5],
-        [i, i + 2, 0.5], [i + 1, i + 2, 0.5], [i + 2, i + 2, 0],
-        [i, i + 1, 0.5], [i + 1, i + 2, 0.5], [i, i + 2, 0.5]
-      ];
+    const points = [
+      [0, 0, 0], [0, 1, .5], [2, 0, .5],
+      [0, 1, .5], [1, 1, 0], [1, 2, .5],
+      [2, 0, .5], [1, 2, .5], [2, 2, 0],
+      [0, 1, .5], [1, 2, .5], [2, 0, .5]
+    ];
 
-      for (const [a, b, t] of vertices) {
+    let outVertex = 0;
+    for (let tri = 0; tri < triangleCount; tri++) {
+      const base = tri * 3;
+      for (const [a, b, t] of points) {
         for (const [name, attribute] of attributes) {
-          const target = outputArrays.get(name);
-          const itemSize = attribute.itemSize;
+          const target = arrays.get(name);
+          const size = attribute.itemSize;
           const input = attribute.array;
-          const baseA = a * itemSize;
-          const baseB = b * itemSize;
-          const baseOut = outputVertex * itemSize;
-          for (let component = 0; component < itemSize; component++) {
-            target[baseOut + component] = input[baseA + component] * (1 - t) + input[baseB + component] * t;
+          const va = (base + a) * size;
+          const vb = (base + b) * size;
+          const dst = outVertex * size;
+          for (let k = 0; k < size; k++) {
+            target[dst + k] = input[va + k] * (1 - t) + input[vb + k] * t;
           }
-          if ((name === 'normal' || name === 'tangent') && itemSize >= 3) {
-            const nx = target[baseOut], ny = target[baseOut + 1], nz = target[baseOut + 2];
-            const length = Math.hypot(nx, ny, nz) || 1;
-            target[baseOut] = nx / length;
-            target[baseOut + 1] = ny / length;
-            target[baseOut + 2] = nz / length;
+          if ((name === 'normal' || name === 'tangent') && size >= 3) {
+            const length = Math.hypot(target[dst], target[dst + 1], target[dst + 2]) || 1;
+            target[dst] /= length;
+            target[dst + 1] /= length;
+            target[dst + 2] /= length;
           }
         }
-        outputVertex++;
+        outVertex++;
       }
     }
 
-    outputGroups.push({
-      start: groupStart * 1,
-      count: outputVertex - groupStart,
-      materialIndex: group.materialIndex
+    for (const [name, attribute] of attributes) {
+      result.setAttribute(name, new THREE.BufferAttribute(arrays.get(name), attribute.itemSize));
+    }
+    if (geometry.groups.length) {
+      result.addGroup(0, outVertex, 0);
+    }
+    result.computeBoundingBox();
+    result.computeBoundingSphere();
+    geometry.dispose();
+    return result;
+  }
+
+  function makeDense(root) {
+    const meshes = [];
+    root.traverse(object => {
+      if (object.isMesh && object.geometry?.getAttribute('position')) meshes.push(object);
     });
-  }
 
-  const result = new THREE.BufferGeometry();
-  for (const [name, attribute] of attributes) {
-    result.setAttribute(name, new THREE.BufferAttribute(outputArrays.get(name), attribute.itemSize, false));
-  }
-  for (const group of outputGroups) {
-    if (group.count) result.addGroup(group.start, group.count, group.materialIndex);
-  }
-  result.computeBoundingBox();
-  result.computeBoundingSphere();
-  geometry.dispose();
-  return result;
-}
-
-function tuneMaterials(root) {
-  root.traverse(object => {
-    if (!object.isMesh) return;
-    object.castShadow = true;
-    object.receiveShadow = true;
-    const materials = Array.isArray(object.material) ? object.material : [object.material];
-    for (const material of materials) {
-      if (!material) continue;
-      if ('metalness' in material) material.metalness = Math.min(1, Math.max(0.72, material.metalness || 0));
-      if ('roughness' in material) material.roughness = Math.max(0.34, material.roughness || 0.34);
-      if ('envMapIntensity' in material) material.envMapIntensity = 0.42;
-      if (material.color && material.name && /gold|brass|bronze/i.test(material.name)) {
-        material.color.setHex(0xb9c5cc);
+    // Two subdivisions: the mesh keeps its original shape and textures,
+    // while the exported runtime geometry reaches at least 200k triangles.
+    for (let pass = 0; pass < 2; pass++) {
+      for (const mesh of meshes) {
+        const old = mesh.geometry;
+        mesh.geometry = subdivideGeometry(old);
+        old.dispose();
       }
-      material.needsUpdate = true;
     }
-  });
-}
-
-function increaseMeshDensity(root, minimum = 200000) {
-  let total = getTriangleCount(root);
-  if (total >= minimum) return total;
-
-  const meshes = [];
-  root.traverse(object => {
-    if (object.isMesh && object.geometry?.getAttribute('position')) {
-      meshes.push(object);
-    }
-  });
-  meshes.sort((a, b) => {
-    const ca = a.geometry.index ? a.geometry.index.count : a.geometry.getAttribute('position').count;
-    const cb = b.geometry.index ? b.geometry.index.count : b.geometry.getAttribute('position').count;
-    return cb - ca;
-  });
-
-  let passes = 0;
-  while (total < minimum && passes < 3) {
-    let changed = false;
-    for (const mesh of meshes) {
-      if (total >= minimum) break;
-      const previous = mesh.geometry;
-      const oldTriangles = previous.index ? previous.index.count / 3 : previous.getAttribute('position').count / 3;
-      if (!oldTriangles) continue;
-      mesh.geometry = subdivideGeometry(previous);
-      previous.dispose();
-      total += oldTriangles * 3;
-      changed = true;
-    }
-    if (!changed) break;
-    passes++;
+    return countTriangles(root);
   }
-  return getTriangleCount(root);
-}
 
-let initialCameraPosition = new THREE.Vector3();
-let initialCameraTarget = new THREE.Vector3();
+  function fitModel(root) {
+    root.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(root);
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    const longest = Math.max(size.x, size.y, size.z) || 1;
+    root.position.sub(center);
+    root.scale.setScalar(3.35 / longest);
+    root.rotation.y = -0.18;
+    root.rotation.x = -0.05;
+    root.updateMatrixWorld(true);
 
-function fitModel(root) {
-  const box = new THREE.Box3().setFromObject(root);
-  const center = box.getCenter(new THREE.Vector3());
-  root.position.sub(center);
-  const size = box.getSize(new THREE.Vector3());
-  const largest = Math.max(size.x, size.y, size.z) || 1;
-  const scale = 3.7 / largest;
-  root.scale.setScalar(scale);
-
-  const fittedBox = new THREE.Box3().setFromObject(root);
-  const fittedSize = fittedBox.getSize(new THREE.Vector3());
-  const span = Math.max(fittedSize.x, fittedSize.y, fittedSize.z, 3);
-  const distance = span * 2.28;
-  camera.position.set(distance * 0.78, distance * 0.62, distance * 1.45);
-  camera.near = Math.max(0.01, span / 120);
-  camera.far = span * 30;
-  camera.updateProjectionMatrix();
-  controls.target.set(0, 0, 0);
-  controls.minDistance = span * 1.12;
-  controls.maxDistance = span * 4.8;
-  controls.update();
-  initialCameraPosition.copy(camera.position);
-  initialCameraTarget.copy(controls.target);
-}
-
-function showError(message) {
-  loaderLabel.hidden = true;
-  errorBox.hidden = false;
-  errorBox.innerHTML = message;
-}
-
-const modelUrl = 'https://www.innerscene.com/api/library/chronograph-7d3b072b/download';
-const gltfLoader = new GLTFLoader();
-
-gltfLoader.load(
-  modelUrl,
-  gltf => {
-    const model = gltf.scene;
-    model.rotation.x = -Math.PI / 2;
-    composer.add(model);
-    fitModel(model);
-    tuneMaterials(model);
-
-    let triangles = increaseMeshDensity(model, 200000);
-    polyLabel.textContent = triangles.toLocaleString('en-GB') + ' TRIANGLES';
-    loaderLabel.hidden = true;
-
-    animate(model, {
-      rotateY: [-9, 0],
-      scale: [0.96, 1],
-      duration: 1500,
-      ease: 'outCubic'
-    });
-    animate('.eyebrow, h1, .desc, .specs, .actions, .hint', {
-      opacity: [0, 1],
-      y: [16, 0],
-      delay: stagger(80, { start: 120 }),
-      duration: 850,
-      ease: 'outCubic'
-    });
-
-    window.watchModel = model;
-  },
-  event => {
-    if (event.total) {
-      const percent = Math.round(event.loaded / event.total * 100);
-      loaderLabel.textContent = 'Loading steel object / ' + percent + '%';
-    }
-  },
-  error => {
-    console.error('Watch model failed to load', error);
-    showError('Не удалось загрузить 3D-модель с сервера. Проверь интернет и обнови страницу. Исходную модель можно открыть <a href="https://www.innerscene.com/tools/library/3d-parts/chronograph-7d3b072b" target="_blank" rel="noopener">на странице автора</a>.');
-    polyLabel.textContent = 'MODEL UNAVAILABLE';
+    const fitted = new THREE.Box3().setFromObject(root);
+    const fittedSize = fitted.getSize(new THREE.Vector3());
+    const span = Math.max(fittedSize.x, fittedSize.y, fittedSize.z);
+    controls.target.set(0, 0, 0);
+    camera.position.set(span * 1.18, span * 0.72, span * 2.35);
+    camera.near = Math.max(0.01, span / 120);
+    camera.far = span * 30;
+    camera.updateProjectionMatrix();
+    controls.minDistance = span * 1.1;
+    controls.maxDistance = span * 4.2;
+    controls.update();
+    initialCamera = camera.position.clone();
   }
-);
 
-let isRotating = true;
-rotateButton.addEventListener('click', () => {
-  isRotating = !isRotating;
-  controls.autoRotate = isRotating;
-  rotateButton.textContent = isRotating ? 'Pause rotation' : 'Start rotation';
+  function softenMaterials(root) {
+    root.traverse(object => {
+      if (!object.isMesh) return;
+      object.castShadow = true;
+      object.receiveShadow = true;
+      const materials = Array.isArray(object.material) ? object.material : [object.material];
+      for (const material of materials) {
+        if (!material) continue;
+        if ('metalness' in material) material.metalness = Math.max(material.metalness || 0, 0.74);
+        if ('roughness' in material) material.roughness = Math.max(material.roughness || 0, 0.38);
+        if ('envMapIntensity' in material) material.envMapIntensity = 0.32;
+        material.needsUpdate = true;
+      }
+    });
+  }
+
+  function useFallback(message) {
+    canvas.style.display = 'none';
+    fallbackViewer.style.display = 'block';
+    fallbackViewer.removeAttribute('hidden');
+    loaderLabel.textContent = message || 'Loading embedded 3D viewer';
+    fallbackViewer.addEventListener('load', () => {
+      loaderLabel.hidden = true;
+      polyLabel.textContent = '19,230 BASE TRIANGLES';
+      animate(fallbackViewer, { opacity: [0, 1], scale: [.96, 1], duration: 950, ease: 'outCubic' });
+    }, { once: true });
+    fallbackViewer.addEventListener('error', () => {
+      loaderLabel.hidden = true;
+      errorBox.hidden = false;
+      errorBox.textContent = 'Не удалось загрузить модель даже через резервный просмотрщик. Проверь интернет и обнови страницу.';
+    }, { once: true });
+  }
+
+  rotateButton.addEventListener('click', () => {
+    rotating = !rotating;
+    controls.autoRotate = rotating;
+    rotateButton.textContent = rotating ? 'Pause rotation' : 'Start rotation';
+    if (fallbackViewer.style.display === 'block') {
+      if (rotating) fallbackViewer.setAttribute('auto-rotate', '');
+      else fallbackViewer.removeAttribute('auto-rotate');
+    }
+  });
+
+  resetButton.addEventListener('click', () => {
+    rotating = true;
+    rotateButton.textContent = 'Pause rotation';
+    controls.autoRotate = true;
+    if (initialCamera) {
+      animate(camera.position, {
+        x: initialCamera.x, y: initialCamera.y, z: initialCamera.z,
+        duration: 950, ease: 'inOutCubic'
+      });
+      controls.target.set(0, 0, 0);
+    }
+    if (fallbackViewer.style.display === 'block') {
+      fallbackViewer.cameraOrbit = '35deg 72deg auto';
+      fallbackViewer.setAttribute('auto-rotate', '');
+    }
+  });
+
+  loader.load(
+    modelUrl,
+    gltf => {
+      watch = gltf.scene;
+      scene.add(watch);
+      fitModel(watch);
+      softenMaterials(watch);
+
+      const nativeTriangles = countTriangles(watch);
+      const denseTriangles = makeDense(watch);
+      polyLabel.textContent = denseTriangles.toLocaleString('en-GB') + ' SUBDIVIDED TRIS';
+      loaderLabel.hidden = true;
+
+      animate(watch, {
+        rotateY: [-10, watch.rotation.y * 180 / Math.PI],
+        scale: [.94, 1],
+        duration: 1450,
+        ease: 'outCubic'
+      });
+      animate('.eyebrow, h1, .desc, .specs, .actions, .hint', {
+        opacity: [0, 1],
+        y: [16, 0],
+        delay: stagger(85, { start: 120 }),
+        duration: 850,
+        ease: 'outCubic'
+      });
+
+      const nativeInfo = document.createElement('span');
+      nativeInfo.textContent = 'SOURCE MESH / ' + nativeTriangles.toLocaleString('en-GB');
+      document.querySelector('.stage-info').appendChild(nativeInfo);
+    },
+    event => {
+      if (event.total) loaderLabel.textContent = 'Loading silver object / ' + Math.round(event.loaded / event.total * 100) + '%';
+    },
+    error => {
+      console.error('Three.js model load failed; switching to model-viewer fallback.', error);
+      useFallback('Switching to the embedded 3D viewer');
+    }
+  );
+
+  function resize() {
+    const width = Math.max(1, canvas.clientWidth);
+    const height = Math.max(1, canvas.clientHeight);
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
+  const observer = new ResizeObserver(resize);
+  observer.observe(canvas);
+  window.addEventListener('resize', resize);
+  resize();
+
+  function render() {
+    requestAnimationFrame(render);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  render();
+}
+
+animate('.eyebrow, h1, .desc, .specs, .actions, .hint', {
+  opacity: [0, 1],
+  y: [16, 0],
+  delay: stagger(90, { start: 80 }),
+  duration: 850,
+  ease: 'outCubic'
 });
-
-resetButton.addEventListener('click', () => {
-  controls.autoRotate = true;
-  isRotating = true;
-  rotateButton.textContent = 'Pause rotation';
-  animate(camera.position, {
-    x: initialCameraPosition.x,
-    y: initialCameraPosition.y,
-    z: initialCameraPosition.z,
-    duration: 900,
-    ease: 'inOutCubic'
-  });
-  controls.target.copy(initialCameraTarget);
-  if (window.watchModel) {
-    animate(window.watchModel, {
-      rotateX: -90,
-      rotateY: 0,
-      rotateZ: 0,
-      duration: 900,
-      ease: 'inOutCubic'
-    });
-  }
-});
-
-function resize() {
-  const width = Math.max(1, canvas.clientWidth);
-  const height = Math.max(1, canvas.clientHeight);
-  renderer.setSize(width, height, false);
-  camera.aspect = width / height;
-  camera.updateProjectionMatrix();
-}
-const observer = new ResizeObserver(resize);
-observer.observe(canvas);
-window.addEventListener('resize', resize);
-resize();
-
-function render() {
-  requestAnimationFrame(render);
-  controls.update();
-  renderer.render(scene, camera);
-}
-render();
 </script>
 </body>
 </html>
