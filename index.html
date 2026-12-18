@@ -92,7 +92,7 @@ footer{max-width:1500px;margin:auto;padding:6px 5.5vw 23px;display:flex;justify-
       <div class="stage-label">OBJECT / 002<b>STAINLESS STEEL WRISTWATCH</b></div>
       <canvas id="scene" tabindex="0" aria-label="Вращайте модель часов мышью или пальцем."></canvas>
       <model-viewer id="fallbackViewer"
-        src="https://cdn.mint.gg/owned-artifacts/9ee044eb121e5cee7c38350294c0ff8727b41d96e0efd6894c5f38baee7ab42e"
+        data-src="https://cdn.mint.gg/owned-artifacts/9ee044eb121e5cee7c38350294c0ff8727b41d96e0efd6894c5f38baee7ab42e"
         alt="Silver stainless steel wristwatch with metal link bracelet"
         camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="900"
         rotation-per-second="9deg" exposure="0.82" shadow-intensity="0.25"
@@ -334,6 +334,7 @@ if (renderer) {
       errorBox.hidden = false;
       errorBox.textContent = 'Не удалось загрузить модель даже через резервный просмотрщик. Проверь интернет и обнови страницу.';
     }, { once: true });
+    fallbackViewer.setAttribute('src', fallbackViewer.dataset.src);
   }
 
   rotateButton.addEventListener('click', () => {
