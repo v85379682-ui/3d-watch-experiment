@@ -302,7 +302,8 @@ const glassMaterial = new THREE.MeshPhysicalMaterial({
 });
 
 const BASE_LAYER_Z = 0.35;
-const EXPLODE_STEP = 0.38;
+const EXPLODE_GAP = 0.22;
+const EXPLODE_START = 0.36;
 const layers = [];
 const layerHome = new Map();
 
@@ -917,6 +918,41 @@ function countTriangles(root) {
   return total;
 }
 
+function getLayerLocalBounds(root){
+  const bounds=new THREE.Box3().makeEmpty();
+  const identity=new THREE.Matrix4();
+
+  function visit(object,parentMatrix){
+    object.updateMatrix();
+    const worldLocal=new THREE.Matrix4().multiplyMatrices(parentMatrix,object.matrix);
+    if(object.isMesh && object.geometry){
+      if(!object.geometry.boundingBox)object.geometry.computeBoundingBox();
+      if(object.geometry.boundingBox){
+        bounds.union(object.geometry.boundingBox.clone().applyMatrix4(worldLocal));
+      }
+    }
+    for(const child of object.children)visit(child,worldLocal);
+  }
+
+  for(const child of root.children)visit(child,identity);
+  return bounds;
+}
+
+function calculateExplodedLayerTargets(){
+  let nextFront=BASE_LAYER_Z+EXPLODE_START;
+
+  for(const group of layers){
+    const bounds=getLayerLocalBounds(group);
+    if(bounds.isEmpty())continue;
+
+    const targetZ=nextFront-bounds.min.z;
+    group.userData.explodedZ=targetZ;
+    nextFront=targetZ+bounds.max.z+EXPLODE_GAP;
+  }
+}
+
+calculateExplodedLayerTargets();
+
 function updateHands(now){
   const date=new Date();
   const seconds=date.getSeconds()+date.getMilliseconds()/1000;
@@ -946,7 +982,7 @@ function setExploded(value){
   controls.autoRotate=false;
   const ordered=[bezelLayer,crystalLayer,dialLayer,indexLayer,subdialLayer,dateLayer,handsLayer,pinLayer];
   ordered.forEach((group,index)=>{
-    const target=BASE_LAYER_Z+(value?EXPLODE_STEP*(index+1):0);
+    const target=value?group.userData.explodedZ:BASE_LAYER_Z;
     animateLayer(group,target,index);
   });
   explodeButton.textContent=value?'Reassemble ↗':'Disassemble ↗';
