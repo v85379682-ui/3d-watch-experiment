@@ -165,7 +165,7 @@ footer{max-width:1500px;margin:auto;padding:6px 5.5vw 23px;display:flex;justify-
       <div class="loader" id="loader">Machining the object</div>
       <div class="error" id="error" hidden></div>
     </div>
-    <div class="stage-info"><span>Mesh / <strong id="polyCount">Calculating geometry…</strong></span><span id="modeLabel">Mode / <strong>assembled</strong></span></div>
+    <div class="stage-info"><span>Bracelet / <strong>3-row articulated</strong></span><span>Mesh / <strong id="polyCount">Calculating…</strong></span><span id="modeLabel">Mode / <strong>assembled</strong></span></div>
   </section>
 </main>
 
@@ -489,16 +489,16 @@ const centreWidth = 0.68;
 const sideWidth = 0.34;
 const sideOffset = centreWidth/2 + sideWidth/2 + 0.012;
 const centreLinkGeometry = new RoundedBoxGeometry(
-  centreWidth,linkLength,0.145,6,0.043
+  centreWidth,linkLength,0.145,9,0.043
 );
 const sideLinkGeometry = new RoundedBoxGeometry(
-  sideWidth,linkLength*0.94,0.14,6,0.038
+  sideWidth,linkLength*0.94,0.14,9,0.038
 );
 const centreFaceGeometry = new RoundedBoxGeometry(
-  centreWidth*0.76,linkLength*0.57,0.012,5,0.005
+  centreWidth*0.76,linkLength*0.57,0.012,7,0.005
 );
 const sideFaceGeometry = new RoundedBoxGeometry(
-  sideWidth*0.58,linkLength*0.54,0.01,5,0.004
+  sideWidth*0.58,linkLength*0.54,0.01,7,0.004
 );
 
 const centreLinks = new THREE.InstancedMesh(
