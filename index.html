@@ -165,7 +165,7 @@ footer{max-width:1500px;margin:auto;padding:6px 5.5vw 23px;display:flex;justify-
       <div class="loader" id="loader">Machining the object</div>
       <div class="error" id="error" hidden></div>
     </div>
-    <div class="stage-info"><span>Construction / <strong>10 aligned layers</strong></span><span id="modeLabel">Mode / <strong>assembled</strong></span></div>
+    <div class="stage-info"><span>Mesh / <strong id="polyCount">Calculating geometry…</strong></span><span id="modeLabel">Mode / <strong>assembled</strong></span></div>
   </section>
 </main>
 
@@ -442,6 +442,57 @@ const braceletPathLength = Math.PI * (3*(braceletRy+braceletRz)-Math.sqrt((3*bra
 const linkPitch = braceletPathLength / braceletCount;
 const linkLength = linkPitch * 0.9;
 
+const braceletDummy = new THREE.Object3D();
+const braceletOffset = new THREE.Object3D();
+const braceletMatrix = new THREE.Matrix4();
+
+const braceletParts = [
+  {
+    geometry: new RoundedBoxGeometry(0.235,linkLength,0.125,5,0.045),
+    material: steel,
+    offset: [0,0,0.005],
+    count: braceletCount
+  },
+  {
+    geometry: new RoundedBoxGeometry(0.235,linkLength*0.94,0.145,5,0.045),
+    material: graphite,
+    offset: [-0.245,0,0],
+    count: braceletCount
+  },
+  {
+    geometry: new RoundedBoxGeometry(0.235,linkLength*0.94,0.145,5,0.045),
+    material: graphite,
+    offset: [0.245,0,0],
+    count: braceletCount
+  },
+  {
+    geometry: new RoundedBoxGeometry(0.075,linkLength*0.68,0.008,3,0.004),
+    material: polishedSteel,
+    offset: [0,0,0.071],
+    count: braceletCount
+  },
+  {
+    geometry: new RoundedBoxGeometry(0.036,0.036,0.036,3,0.012),
+    material: darkSteel,
+    offset: [-0.365,0,0.02],
+    count: braceletCount*2
+  },
+  {
+    geometry: new RoundedBoxGeometry(0.036,0.036,0.036,3,0.012),
+    material: darkSteel,
+    offset: [0.365,0,0.02],
+    count: braceletCount*2
+  }
+];
+
+const braceletInstances = braceletParts.map(part => {
+  const mesh = new THREE.InstancedMesh(part.geometry,part.material,part.count);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  braceletGroup.add(mesh);
+  return mesh;
+});
+
 for (let i=0;i<braceletCount;i++) {
   const a=(i/braceletCount)*Math.PI*2;
   const y=braceletRy*Math.cos(a);
@@ -449,35 +500,28 @@ for (let i=0;i<braceletCount;i++) {
   const dy=-braceletRy*Math.sin(a);
   const dz=braceletRz*Math.cos(a);
   const tangentAngle=Math.atan2(dz,dy);
-  const linkGroup=new THREE.Group();
-  linkGroup.position.set(0,y,z);
-  linkGroup.rotation.x=tangentAngle;
 
-  const central=roundedBox(0.235,linkLength,0.125,0.045,steel,5);
-  central.position.z=0.005;
-  linkGroup.add(central);
+  braceletDummy.position.set(0,y,z);
+  braceletDummy.rotation.set(tangentAngle,0,0);
+  braceletDummy.scale.set(1,1,1);
+  braceletDummy.updateMatrix();
 
-  const left=roundedBox(0.235,linkLength*0.94,0.145,0.045,graphite,5);
-  left.position.x=-0.245;
-  linkGroup.add(left);
-
-  const right=roundedBox(0.235,linkLength*0.94,0.145,0.045,graphite,5);
-  right.position.x=0.245;
-  linkGroup.add(right);
-
-  const centreLine=roundedBox(0.075,linkLength*0.68,0.008,0.004,polishedSteel,3);
-  centreLine.position.set(0,0,0.071);
-  linkGroup.add(centreLine);
-
-  const jointLeft=cylinderZ(0.018,0.018,darkSteel,16);
-  jointLeft.position.set(-0.365,0,0.02);
-  linkGroup.add(jointLeft);
-  const jointRight=cylinderZ(0.018,0.018,darkSteel,16);
-  jointRight.position.set(0.365,0,0.02);
-  linkGroup.add(jointRight);
-
-  braceletGroup.add(linkGroup);
+  braceletParts.forEach((part,partIndex) => {
+    const mesh=braceletInstances[partIndex];
+    const repetitions=partIndex>=4?2:1;
+    for(let copy=0;copy<repetitions;copy++){
+      const instanceIndex=partIndex>=4?i*2+copy:i;
+      const extraX=partIndex>=4?(copy===0?-0.365:0.365)-part.offset[0]:0;
+      braceletOffset.position.set(part.offset[0]+extraX,part.offset[1],part.offset[2]);
+      braceletOffset.rotation.set(0,0,0);
+      braceletOffset.scale.set(1,1,1);
+      braceletOffset.updateMatrix();
+      braceletMatrix.multiplyMatrices(braceletDummy.matrix,braceletOffset.matrix);
+      mesh.setMatrixAt(instanceIndex,braceletMatrix);
+    }
+  });
 }
+braceletInstances.forEach(mesh=>mesh.instanceMatrix.needsUpdate=true);
 
 // Hidden inner bracelet clasp and adjustment rails, in the lower rear arc.
 const claspGroup=new THREE.Group();
@@ -778,6 +822,17 @@ for(let i=0;i<12;i++){
 }
 
 const hourTickStart=performance.now();
+function countTriangles(root) {
+  let total=0;
+  root.traverse(object=>{
+    if(!object.isMesh || !object.geometry?.getAttribute('position'))return;
+    const geometry=object.geometry;
+    const count=geometry.index?geometry.index.count:geometry.getAttribute('position').count;
+    total+=Math.floor(count/3)*(object.isInstancedMesh?object.count:1);
+  });
+  return total;
+}
+
 function updateHands(now){
   const date=new Date();
   const seconds=date.getSeconds()+date.getMilliseconds()/1000;
@@ -887,6 +942,8 @@ function render(){
   renderer.render(scene,camera);
 }
 render();
+const triangleTotal=countTriangles(watch);
+document.querySelector('#polyCount').textContent=triangleTotal.toLocaleString('en-GB')+' TRIANGLES';
 loader.hidden=true;
 </script>
 </body>
