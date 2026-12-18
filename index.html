@@ -434,7 +434,7 @@ for (const sign of [-1,1]) {
 // Round articulated bracelet: solid all-metal links following an oval wrist curve.
 const braceletGroup = new THREE.Group();
 watch.add(braceletGroup);
-const braceletCount = 112;
+const braceletCount = 72;
 const braceletRy = 1.99;
 const braceletRz = 1.03;
 const braceletCenterZ = -0.82;
@@ -474,13 +474,7 @@ const braceletParts = [
   {
     geometry: new RoundedBoxGeometry(0.036,0.036,0.036,3,0.012),
     material: darkSteel,
-    offset: [-0.365,0,0.02],
-    count: braceletCount*2
-  },
-  {
-    geometry: new RoundedBoxGeometry(0.036,0.036,0.036,3,0.012),
-    material: darkSteel,
-    offset: [0.365,0,0.02],
+    offset: [0,0,0.02],
     count: braceletCount*2
   }
 ];
@@ -511,7 +505,7 @@ for (let i=0;i<braceletCount;i++) {
     const repetitions=partIndex>=4?2:1;
     for(let copy=0;copy<repetitions;copy++){
       const instanceIndex=partIndex>=4?i*2+copy:i;
-      const extraX=partIndex>=4?(copy===0?-0.365:0.365)-part.offset[0]:0;
+      const extraX=partIndex>=4?(copy===0?-0.365:0.365):0;
       braceletOffset.position.set(part.offset[0]+extraX,part.offset[1],part.offset[2]);
       braceletOffset.rotation.set(0,0,0);
       braceletOffset.scale.set(1,1,1);
