@@ -405,11 +405,11 @@ caseGroup.add(topCaseEdge);
 // Tapered lugs, mirrored and fitted close to the bracelet end links.
 for (const sign of [-1,1]) {
   const shape = new THREE.Shape();
-  shape.moveTo(-0.50,sign*1.30);
-  shape.lineTo(-0.39,sign*1.92);
+  shape.moveTo(-0.66,sign*1.30);
+  shape.lineTo(-0.59,sign*1.92);
   shape.quadraticCurveTo(-0.36,sign*2.02,0,sign*2.02);
-  shape.quadraticCurveTo(0.36,sign*2.02,0.39,sign*1.92);
-  shape.lineTo(0.50,sign*1.30);
+  shape.quadraticCurveTo(0.36,sign*2.02,0.59,sign*1.92);
+  shape.lineTo(0.66,sign*1.30);
   shape.closePath();
   const lug = new THREE.Mesh(
     new THREE.ExtrudeGeometry(shape,{
@@ -421,11 +421,11 @@ for (const sign of [-1,1]) {
   lug.position.z=-0.26;
   caseGroup.add(lug);
 
-  const lugCap = roundedBox(0.68,0.10,0.07,0.035,steel,6);
+  const lugCap = roundedBox(1.27,0.10,0.07,0.035,steel,6);
   lugCap.position.set(0,sign*1.86,-0.04);
   caseGroup.add(lugCap);
 
-  const springBar = cylinderZ(0.055,0.83,polishedSteel,40);
+  const springBar = cylinderZ(0.055,1.24,polishedSteel,40);
   springBar.rotation.y=Math.PI/2;
   springBar.position.set(0,sign*1.96,-0.13);
   caseGroup.add(springBar);
