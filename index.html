@@ -138,9 +138,28 @@ const fallbackViewer = document.querySelector('#fallbackViewer');
 
 let renderer;
 let controls;
+let camera = null;
 let watch = null;
 let initialCamera = null;
 let rotating = true;
+
+function useFallback(message) {
+  canvas.style.display = 'none';
+  fallbackViewer.style.display = 'block';
+  fallbackViewer.removeAttribute('hidden');
+  loaderLabel.textContent = message || 'Loading embedded 3D viewer';
+  fallbackViewer.addEventListener('load', () => {
+    loaderLabel.hidden = true;
+    polyLabel.textContent = '19,230 BASE TRIANGLES';
+    animate(fallbackViewer, { opacity: [0, 1], scale: [.96, 1], duration: 950, ease: 'outCubic' });
+  }, { once: true });
+  fallbackViewer.addEventListener('error', () => {
+    loaderLabel.hidden = true;
+    errorBox.hidden = false;
+    errorBox.textContent = 'Не удалось загрузить модель даже через резервный просмотрщик. Проверь интернет и обнови страницу.';
+  }, { once: true });
+  fallbackViewer.setAttribute('src', fallbackViewer.dataset.src);
+}
 
 const rendererOptions = { canvas, antialias: true, alpha: true, powerPreference: 'high-performance' };
 
@@ -159,7 +178,7 @@ if (renderer) {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x111d29);
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
+  camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
   camera.position.set(3.25, 2.05, 5.9);
 
   controls = new OrbitControls(camera, canvas);
@@ -319,51 +338,6 @@ if (renderer) {
     });
   }
 
-  function useFallback(message) {
-    canvas.style.display = 'none';
-    fallbackViewer.style.display = 'block';
-    fallbackViewer.removeAttribute('hidden');
-    loaderLabel.textContent = message || 'Loading embedded 3D viewer';
-    fallbackViewer.addEventListener('load', () => {
-      loaderLabel.hidden = true;
-      polyLabel.textContent = '19,230 BASE TRIANGLES';
-      animate(fallbackViewer, { opacity: [0, 1], scale: [.96, 1], duration: 950, ease: 'outCubic' });
-    }, { once: true });
-    fallbackViewer.addEventListener('error', () => {
-      loaderLabel.hidden = true;
-      errorBox.hidden = false;
-      errorBox.textContent = 'Не удалось загрузить модель даже через резервный просмотрщик. Проверь интернет и обнови страницу.';
-    }, { once: true });
-    fallbackViewer.setAttribute('src', fallbackViewer.dataset.src);
-  }
-
-  rotateButton.addEventListener('click', () => {
-    rotating = !rotating;
-    controls.autoRotate = rotating;
-    rotateButton.textContent = rotating ? 'Pause rotation' : 'Start rotation';
-    if (fallbackViewer.style.display === 'block') {
-      if (rotating) fallbackViewer.setAttribute('auto-rotate', '');
-      else fallbackViewer.removeAttribute('auto-rotate');
-    }
-  });
-
-  resetButton.addEventListener('click', () => {
-    rotating = true;
-    rotateButton.textContent = 'Pause rotation';
-    controls.autoRotate = true;
-    if (initialCamera) {
-      animate(camera.position, {
-        x: initialCamera.x, y: initialCamera.y, z: initialCamera.z,
-        duration: 950, ease: 'inOutCubic'
-      });
-      controls.target.set(0, 0, 0);
-    }
-    if (fallbackViewer.style.display === 'block') {
-      fallbackViewer.cameraOrbit = '35deg 72deg auto';
-      fallbackViewer.setAttribute('auto-rotate', '');
-    }
-  });
-
   loader.load(
     modelUrl,
     gltf => {
@@ -423,6 +397,35 @@ if (renderer) {
   }
   render();
 }
+
+rotateButton.addEventListener('click', () => {
+  rotating = !rotating;
+  if (controls) controls.autoRotate = rotating;
+  rotateButton.textContent = rotating ? 'Pause rotation' : 'Start rotation';
+  if (fallbackViewer.style.display === 'block') {
+    if (rotating) fallbackViewer.setAttribute('auto-rotate', '');
+    else fallbackViewer.removeAttribute('auto-rotate');
+  }
+});
+
+resetButton.addEventListener('click', () => {
+  rotating = true;
+  rotateButton.textContent = 'Pause rotation';
+  if (controls) {
+    controls.autoRotate = true;
+    controls.target.set(0, 0, 0);
+  }
+  if (camera && initialCamera) {
+    animate(camera.position, {
+      x: initialCamera.x, y: initialCamera.y, z: initialCamera.z,
+      duration: 950, ease: 'inOutCubic'
+    });
+  }
+  if (fallbackViewer.style.display === 'block') {
+    fallbackViewer.cameraOrbit = '35deg 72deg auto';
+    fallbackViewer.setAttribute('auto-rotate', '');
+  }
+});
 
 animate('.eyebrow, h1, .desc, .specs, .actions, .hint', {
   opacity: [0, 1],
