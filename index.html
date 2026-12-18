@@ -142,7 +142,7 @@ footer{max-width:1500px;margin:auto;padding:6px 5.5vw 23px;display:flex;justify-
   <section class="copy">
     <div class="eyebrow">Form follows precision</div>
     <h1>Graphite<br><em>automatic.</em></h1>
-    <p class="desc">A mechanical wristwatch in dark stainless steel. Brushed graphite surfaces, a deep charcoal dial and a continuous articulated metal bracelet. Rotate the case, then reveal the construction in a precise front-facing sequence.</p>
+    <p class="desc">A mechanical wristwatch in dark stainless steel. A deep charcoal dial, applied Roman numerals and a three-row articulated bracelet with individually sculpted links. Rotate the case, then reveal the construction in a precise front-facing sequence.</p>
     <div class="specs">
       <div><b>316L STEEL</b><span>GRAPHITE FINISH</span></div>
       <div><b>MECHANICAL</b><span>CHRONOGRAPH FORM</span></div>
@@ -165,7 +165,7 @@ footer{max-width:1500px;margin:auto;padding:6px 5.5vw 23px;display:flex;justify-
       <div class="loader" id="loader">Machining the object</div>
       <div class="error" id="error" hidden></div>
     </div>
-    <div class="stage-info"><span>Bracelet / <strong>3-row articulated</strong></span><span>Mesh / <strong id="polyCount">Calculating…</strong></span><span id="modeLabel">Mode / <strong>assembled</strong></span></div>
+    <div class="stage-info"><span>Bracelet / <strong>sculpted 3-row links</strong></span><span>Mesh / <strong id="polyCount">Calculating…</strong></span><span id="modeLabel">Mode / <strong>assembled</strong></span></div>
   </section>
 </main>
 
@@ -488,17 +488,44 @@ const linkLength = braceletPitch*0.91;
 const centreWidth = 0.68;
 const sideWidth = 0.34;
 const sideOffset = centreWidth/2 + sideWidth/2 + 0.012;
-const centreLinkGeometry = new RoundedBoxGeometry(
-  centreWidth,linkLength,0.145,5,0.043
+// Sculpted link geometry: softly crowned top, tapered shoulders and rounded ends.
+// Unlike plain boxes, each link has a continuous machined perimeter and a narrow
+// dark articulation seam between neighboring links.
+function makeLinkGeometry(width,length,depth,bevel){
+  const w=width/2, h=length/2;
+  const shape=new THREE.Shape();
+  shape.moveTo(-w+bevel,-h);
+  shape.quadraticCurveTo(-w,-h,-w,-h+bevel);
+  shape.lineTo(-w,-h*0.56);
+  shape.quadraticCurveTo(-w*0.98,0,-w,-h*0.02);
+  shape.lineTo(-w,h-bevel);
+  shape.quadraticCurveTo(-w,h,w-bevel,h);
+  shape.lineTo(w,h-bevel);
+  shape.lineTo(w,h*0.02);
+  shape.quadraticCurveTo(w*0.98,0,w,h*0.56);
+  shape.lineTo(w,-h+bevel);
+  shape.quadraticCurveTo(w,-h,w-bevel,-h);
+  shape.closePath();
+  const geometry=new THREE.ExtrudeGeometry(shape,{
+    depth:depth-bevel*0.48,
+    bevelEnabled:true,
+    bevelSegments:4,
+    steps:1,
+    bevelSize:bevel*0.42,
+    bevelThickness:bevel*0.42,
+    curveSegments:10
+  });
+  geometry.translate(0,0,-(depth-bevel*0.48)/2);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+const centreLinkGeometry=makeLinkGeometry(centreWidth,linkLength*0.82,0.145,0.055);
+const sideLinkGeometry=makeLinkGeometry(sideWidth,linkLength*0.80,0.14,0.045);
+const centreFaceGeometry=new RoundedBoxGeometry(
+  centreWidth*0.72,linkLength*0.48,0.009,5,0.004
 );
-const sideLinkGeometry = new RoundedBoxGeometry(
-  sideWidth,linkLength*0.94,0.14,5,0.038
-);
-const centreFaceGeometry = new RoundedBoxGeometry(
-  centreWidth*0.76,linkLength*0.57,0.012,4,0.005
-);
-const sideFaceGeometry = new RoundedBoxGeometry(
-  sideWidth*0.58,linkLength*0.54,0.01,4,0.004
+const sideFaceGeometry=new RoundedBoxGeometry(
+  sideWidth*0.56,linkLength*0.46,0.008,5,0.003
 );
 
 const centreLinks = new THREE.InstancedMesh(
@@ -776,6 +803,15 @@ for(let i=0;i<12;i++){
   lumeStrip.rotation.z=-a;
   indexLayer.add(lumeStrip);
 }
+
+// Applied Roman numerals at twelve and six, matching the classic dress-watch dial.
+const romanTwelve=makeText('XII',0.36,0.19,'#c3cbd0','600 72px Georgia,serif');
+romanTwelve.position.set(0,1.02,0.045);
+indexLayer.add(romanTwelve);
+const romanSix=makeText('VI',0.30,0.18,'#c3cbd0','600 72px Georgia,serif');
+romanSix.position.set(0,-1.02,0.045);
+indexLayer.add(romanSix);
+
 
 const subdialLayer=makeLayer('05 / chronograph counters',4);
 for(const [x,y] of [[-0.55,0.19],[0.55,0.19],[0,-0.66]]){
