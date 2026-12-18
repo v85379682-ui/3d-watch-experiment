@@ -431,108 +431,607 @@ for (const sign of [-1,1]) {
   caseGroup.add(springBar);
 }
 
-// Round articulated bracelet: solid all-metal links following an oval wrist curve.
+// Three-row articulated Oyster-style bracelet.
+// The strip is a single U-shaped path behind the case, not a circular hoop
+// crossing the watch face. Every transverse link follows the local curve tangent.
 const braceletGroup = new THREE.Group();
 watch.add(braceletGroup);
-const braceletCount = 72;
-const braceletRy = 1.99;
-const braceletRz = 1.03;
-const braceletCenterZ = -0.82;
-const braceletPathLength = Math.PI * (3*(braceletRy+braceletRz)-Math.sqrt((3*braceletRy+braceletRz)*(braceletRy+3*braceletRz)));
-const linkPitch = braceletPathLength / braceletCount;
-const linkLength = linkPitch * 0.9;
 
-const braceletDummy = new THREE.Object3D();
-const braceletOffset = new THREE.Object3D();
-const braceletMatrix = new THREE.Matrix4();
-
-const braceletParts = [
-  {
-    geometry: new RoundedBoxGeometry(0.235,linkLength,0.125,5,0.045),
-    material: steel,
-    offset: [0,0,0.005],
-    count: braceletCount
-  },
-  {
-    geometry: new RoundedBoxGeometry(0.235,linkLength*0.94,0.145,5,0.045),
-    material: graphite,
-    offset: [-0.245,0,0],
-    count: braceletCount
-  },
-  {
-    geometry: new RoundedBoxGeometry(0.235,linkLength*0.94,0.145,5,0.045),
-    material: graphite,
-    offset: [0.245,0,0],
-    count: braceletCount
-  },
-  {
-    geometry: new RoundedBoxGeometry(0.075,linkLength*0.68,0.008,3,0.004),
-    material: polishedSteel,
-    offset: [0,0,0.071],
-    count: braceletCount
-  },
-  {
-    geometry: new RoundedBoxGeometry(0.036,0.036,0.036,3,0.012),
-    material: darkSteel,
-    offset: [0,0,0.02],
-    count: braceletCount*2
-  }
-];
-
-const braceletInstances = braceletParts.map(part => {
-  const mesh = new THREE.InstancedMesh(part.geometry,part.material,part.count);
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
-  braceletGroup.add(mesh);
-  return mesh;
+const braceletCentre = new THREE.MeshStandardMaterial({
+  color:0x626c75, metalness:0.93, roughness:0.33, envMapIntensity:0.48
+});
+const braceletSide = new THREE.MeshStandardMaterial({
+  color:0x79848c, metalness:0.95, roughness:0.27, envMapIntensity:0.52
+});
+const braceletFace = new THREE.MeshStandardMaterial({
+  color:0x929da4, metalness:0.94, roughness:0.31, envMapIntensity:0.42
+});
+const braceletDark = new THREE.MeshStandardMaterial({
+  color:0x434d55, metalness:0.91, roughness:0.35, envMapIntensity:0.4
 });
 
-for (let i=0;i<braceletCount;i++) {
-  const a=(i/braceletCount)*Math.PI*2;
-  const y=braceletRy*Math.cos(a);
-  const z=braceletCenterZ+braceletRz*Math.sin(a);
-  const dy=-braceletRy*Math.sin(a);
-  const dz=braceletRz*Math.cos(a);
-  const tangentAngle=Math.atan2(dz,dy);
+const braceletPathPoints = [
+  new THREE.Vector3(0,-1.77,-0.16),
+  new THREE.Vector3(0,-2.02,-0.17),
+  new THREE.Vector3(0,-2.28,-0.34),
+  new THREE.Vector3(0,-2.43,-0.66),
+  new THREE.Vector3(0,-2.42,-1.00),
+  new THREE.Vector3(0,-2.25,-1.32),
+  new THREE.Vector3(0,-1.94,-1.60),
+  new THREE.Vector3(0,-1.49,-1.82),
+  new THREE.Vector3(0,-0.93,-1.98),
+  new THREE.Vector3(0,-0.40,-2.06),
+  new THREE.Vector3(0, 0.40,-2.06),
+  new THREE.Vector3(0, 0.93,-1.98),
+  new THREE.Vector3(0, 1.49,-1.82),
+  new THREE.Vector3(0, 1.94,-1.60),
+  new THREE.Vector3(0, 2.25,-1.32),
+  new THREE.Vector3(0, 2.42,-1.00),
+  new THREE.Vector3(0, 2.43,-0.66),
+  new THREE.Vector3(0, 2.28,-0.34),
+  new THREE.Vector3(0, 2.02,-0.17),
+  new THREE.Vector3(0, 1.77,-0.16)
+];
 
-  braceletDummy.position.set(0,y,z);
-  braceletDummy.rotation.set(tangentAngle,0,0);
-  braceletDummy.scale.set(1,1,1);
-  braceletDummy.updateMatrix();
+const braceletPath = new THREE.CatmullRomCurve3(
+  braceletPathPoints,
+  false,
+  'centripetal',
+  0.5
+);
+const braceletLength = braceletPath.getLength();
+const braceletCount = Math.max(42,Math.round(braceletLength/0.145));
+const braceletPitch = braceletLength/(braceletCount+1);
+const linkLength = braceletPitch*0.91;
 
-  braceletParts.forEach((part,partIndex) => {
-    const mesh=braceletInstances[partIndex];
-    const repetitions=partIndex>=4?2:1;
-    for(let copy=0;copy<repetitions;copy++){
-      const instanceIndex=partIndex>=4?i*2+copy:i;
-      const extraX=partIndex>=4?(copy===0?-0.365:0.365):0;
-      braceletOffset.position.set(part.offset[0]+extraX,part.offset[1],part.offset[2]);
-      braceletOffset.rotation.set(0,0,0);
-      braceletOffset.scale.set(1,1,1);
-      braceletOffset.updateMatrix();
-      braceletMatrix.multiplyMatrices(braceletDummy.matrix,braceletOffset.matrix);
-      mesh.setMatrixAt(instanceIndex,braceletMatrix);
-    }
-  });
+const centreWidth = 0.68;
+const sideWidth = 0.34;
+const sideOffset = centreWidth/2 + sideWidth/2 + 0.012;
+const centreLinkGeometry = new RoundedBoxGeometry(
+  centreWidth,linkLength,0.145,6,0.043
+);
+const sideLinkGeometry = new RoundedBoxGeometry(
+  sideWidth,linkLength*0.94,0.14,6,0.038
+);
+const centreFaceGeometry = new RoundedBoxGeometry(
+  centreWidth*0.76,linkLength*0.57,0.012,5,0.005
+);
+const sideFaceGeometry = new RoundedBoxGeometry(
+  sideWidth*0.58,linkLength*0.54,0.01,5,0.004
+);
+
+const centreLinks = new THREE.InstancedMesh(
+  centreLinkGeometry,braceletCentre,braceletCount
+);
+const sideLinks = new THREE.InstancedMesh(
+  sideLinkGeometry,braceletSide,braceletCount*2
+);
+const centreFaces = new THREE.InstancedMesh(
+  centreFaceGeometry,braceletFace,braceletCount
+);
+const sideFaces = new THREE.InstancedMesh(
+  sideFaceGeometry,braceletDark,braceletCount*2
+);
+
+for(const mesh of [centreLinks,sideLinks,centreFaces,sideFaces]){
+  mesh.castShadow=true;
+  mesh.receiveShadow=true;
+  mesh.frustumCulled=false;
+  braceletGroup.add(mesh);
 }
-braceletInstances.forEach(mesh=>mesh.instanceMatrix.needsUpdate=true);
 
-// Hidden inner bracelet clasp and adjustment rails, in the lower rear arc.
+const linkFrame = new THREE.Object3D();
+const linkOffset = new THREE.Object3D();
+const linkMatrix = new THREE.Matrix4();
+
+function placeLink(mesh,index,point,tangent,xOffset,zOffset,scaleY=1){
+  const angle=Math.atan2(tangent.z,tangent.y);
+  linkFrame.position.copy(point);
+  linkFrame.rotation.set(angle,0,0);
+  linkFrame.scale.set(1,scaleY,1);
+  linkFrame.updateMatrix();
+
+  linkOffset.position.set(xOffset,0,zOffset);
+  linkOffset.rotation.set(0,0,0);
+  linkOffset.scale.set(1,1,1);
+  linkOffset.updateMatrix();
+
+  linkMatrix.multiplyMatrices(linkFrame.matrix,linkOffset.matrix);
+  mesh.setMatrixAt(index,linkMatrix);
+}
+
+for(let i=0;i<braceletCount;i++){
+  const u=(i+1.5)/(braceletCount+2);
+  const point=braceletPath.getPointAt(u);
+  const tangent=braceletPath.getTangentAt(u).normalize();
+  const endLink=(i===0||i===braceletCount-1);
+  const linkScale=endLink?1.16:1;
+
+  placeLink(centreLinks,i,point,tangent,0,0,linkScale);
+  placeLink(centreFaces,i,point,tangent,0,0.078,linkScale);
+
+  placeLink(sideLinks,i*2,point,tangent,-sideOffset,0,linkScale);
+  placeLink(sideLinks,i*2+1,point,tangent,sideOffset,0,linkScale);
+  placeLink(sideFaces,i*2,point,tangent,-sideOffset,0.076,linkScale);
+  placeLink(sideFaces,i*2+1,point,tangent,sideOffset,0.076,linkScale);
+}
+
+for(const mesh of [centreLinks,sideLinks,centreFaces,sideFaces]){
+  mesh.instanceMatrix.needsUpdate=true;
+  mesh.computeBoundingSphere();
+}
+
+// Solid end links overlap the first/last articulated links and seat into the lugs.
+const endLinkGroup=new THREE.Group();
+braceletGroup.add(endLinkGroup);
+
+function makeEndLink(u){
+  const point=braceletPath.getPointAt(u);
+  const tangent=braceletPath.getTangentAt(u).normalize();
+  const angle=Math.atan2(tangent.z,tangent.y);
+  const assembly=new THREE.Group();
+  assembly.position.copy(point);
+  assembly.rotation.x=angle;
+
+  const centre=roundedBox(0.72,braceletPitch*1.34,0.16,0.055,braceletCentre,7);
+  centre.position.set(0,0,0);
+  assembly.add(centre);
+
+  const centreInlay=roundedBox(0.51,braceletPitch*0.75,0.012,0.025,braceletFace,6);
+  centreInlay.position.set(0,0,0.087);
+  assembly.add(centreInlay);
+
+  for(const side of [-1,1]){
+    const flank=roundedBox(0.34,braceletPitch*1.27,0.15,0.05,braceletSide,7);
+    flank.position.set(side*sideOffset,0,0);
+    assembly.add(flank);
+
+    const flankInlay=roundedBox(0.20,braceletPitch*0.7,0.012,0.018,braceletDark,5);
+    flankInlay.position.set(side*sideOffset,0,0.081);
+    assembly.add(flankInlay);
+  }
+  endLinkGroup.add(assembly);
+}
+
+makeEndLink(0.018);
+makeEndLink(0.982);
+
+// A low-profile deployant clasp is fitted to the outside of the back arc.
 const claspGroup=new THREE.Group();
 watch.add(claspGroup);
-const claspPlate=roundedBox(0.71,0.54,0.115,0.09,graphiteDark,8);
-claspPlate.position.set(0,-0.05,-1.81);
-claspGroup.add(claspPlate);
-const claspInset=roundedBox(0.55,0.33,0.025,0.055,steel,7);
-claspInset.position.set(0,-0.05,-1.74);
-claspGroup.add(claspInset);
-for(let i=0;i<4;i++){
-  const line=roundedBox(0.37,0.012,0.009,0.004,polishedSteel,2);
-  line.position.set(0,-0.15+i*0.07,-1.72);
-  claspGroup.add(line);
+const claspPoint=braceletPath.getPointAt(0.5);
+const claspTangent=braceletPath.getTangentAt(0.5).normalize();
+claspGroup.position.copy(claspPoint);
+claspGroup.position.z+=0.09;
+claspGroup.rotation.x=Math.atan2(claspTangent.z,claspTangent.y);
+
+const claspShell=roundedBox(0.82,0.55,0.105,0.085,graphiteDark,9);
+claspGroup.add(claspShell);
+const claspCover=roundedBox(0.66,0.36,0.022,0.055,braceletCentre,8);
+claspCover.position.z=0.064;
+claspGroup.add(claspCover);
+const claspCentreLine=roundedBox(0.045,0.25,0.008,0.012,polishedSteel,5);
+claspCentreLine.position.z=0.08;
+claspGroup.add(claspCentreLine);
+for(const x of [-0.31,0.31]){
+  const release=cylinderZ(0.052,0.018,polishedSteel,48);
+  release.position.set(x,0,0.08);
+  claspGroup.add(release);
+  const releaseInset=cylinderZ(0.023,0.01,darkSteel,32);
+  releaseInset.position.set(x,0,0.094);
+  claspGroup.add(releaseInset);
 }
 
 // Rotating crown and chronograph pushers at the right case edge.
+const crownGroup=new THREE.Group();
+watch.add(crownGroup);
+const crownBody=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.42,96,1),graphite);
+crownBody.rotation.z=Math.PI/2;
+crownBody.position.set(1.69,0,-0.055);
+crownGroup.add(crownBody);
+const crownEnd=new THREE.Mesh(new THREE.CylinderGeometry(0.155,0.155,0.075,96),polishedSteel);
+crownEnd.rotation.z=Math.PI/2;
+crownEnd.position.set(1.92,0,-0.055);
+crownGroup.add(crownEnd);
+for(let i=0;i<22;i++){
+  const a=(i/22)*Math.PI*2;
+  const ridge=roundedBox(0.018,0.30,0.026,0.008,steel,3);
+  ridge.position.set(1.75,Math.cos(a)*0.17,-0.055+Math.sin(a)*0.17);
+  ridge.rotation.x=a;
+  crownGroup.add(ridge);
+}
+for(const y of [-0.48,0.48]){
+  const pusher=new THREE.Mesh(new THREE.CylinderGeometry(0.095,0.095,0.27,64),steel);
+  pusher.rotation.z=Math.PI/2;
+  pusher.position.set(1.75,y,-0.025);
+  crownGroup.add(pusher);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.10,0.10,0.06,64),polishedSteel);
+  cap.rotation.z=Math.PI/2;
+  cap.position.set(1.91,y,-0.025);
+  crownGroup.add(cap);
+}
+
+// Rear caseback and exhibition window, so the reverse remains a real watch surface.
+const backGroup=new THREE.Group();
+watch.add(backGroup);
+const backPlate=cylinderZ(1.42,0.08,graphiteDark,256);
+backPlate.position.z=-0.385;
+backGroup.add(backPlate);
+const backRim=torusZ(1.33,0.045,polishedSteel,256,18);
+backRim.position.z=-0.435;
+backGroup.add(backRim);
+const backGlass=new THREE.Mesh(
+  new THREE.CircleGeometry(1.27,192),
+  new THREE.MeshPhysicalMaterial({
+    color:0xa9bbc7,metalness:0.03,roughness:0.12,transparent:true,
+    opacity:0.16,transmission:0.06,clearcoat:1,depthWrite:false,
+    side:THREE.DoubleSide
+  })
+);
+backGlass.position.z=-0.44;
+backGroup.add(backGlass);
+const movementPlate=cylinderZ(1.12,0.035,darkSteel,160);
+movementPlate.position.z=-0.47;
+backGroup.add(movementPlate);
+for(let i=0;i<8;i++){
+  const a=(i/8)*Math.PI*2;
+  const x=Math.cos(a)*0.78;
+  const y=Math.sin(a)*0.78;
+  const gear=torusZ(0.16+(i%3)*0.025,0.027,i%2?steel:polishedSteel,80,10);
+  gear.position.set(x,y,-0.50);
+  backGroup.add(gear);
+  addRivet(backGroup,x,y,-0.515,0.035,steel);
+}
+const rotor=new THREE.Mesh(
+  new THREE.TorusGeometry(0.69,0.065,14,160,Math.PI*1.38),
+  polishedSteel
+);
+rotor.position.set(0.08,-0.04,-0.53);
+rotor.rotation.z=-0.55;
+backGroup.add(rotor);
+const rotorArm=roundedBox(0.75,0.09,0.04,0.04,graphite,7);
+rotorArm.position.set(0.15,-0.06,-0.55);
+rotorArm.rotation.z=0.6;
+backGroup.add(rotorArm);
+const rotorPin=cylinderZ(0.10,0.045,polishedSteel,64);
+rotorPin.position.set(0.15,-0.06,-0.58);
+backGroup.add(rotorPin);
+
+// Front exploded layers. All groups share one origin plane and move only along +Z.
+const bezelLayer=makeLayer('01 / bezel',0);
+const bezelBase=cylinderZ(1.57,0.085,graphiteDark,256);
+bezelBase.position.z=-0.005;
+bezelLayer.add(bezelBase);
+const bezelOuter=torusZ(1.575,0.055,polishedSteel,256,24);
+bezelOuter.position.z=0.045;
+bezelLayer.add(bezelOuter);
+const bezelInner=torusZ(1.49,0.018,steel,256,16);
+bezelInner.position.z=0.05;
+bezelLayer.add(bezelInner);
+for(let i=0;i<120;i++){
+  const a=(i/120)*Math.PI*2;
+  const tick=roundedBox(i%10===0?0.028:0.014,i%10===0?0.105:0.046,0.012,0.004,i%10===0?polishedSteel:steel,3);
+  tick.position.set(Math.sin(a)*1.50,Math.cos(a)*1.50,0.052);
+  tick.rotation.z=-a;
+  bezelLayer.add(tick);
+}
+for(let i=0;i<8;i++){
+  const a=(i/8)*Math.PI*2;
+  addRivet(bezelLayer,Math.sin(a)*1.555,Math.cos(a)*1.555,0.06,0.025,darkSteel);
+}
+
+const crystalLayer=makeLayer('02 / sapphire crystal',1);
+const sapphire=new THREE.Mesh(
+  new THREE.CircleGeometry(1.485,256),
+  glassMaterial
+);
+sapphire.position.z=0.025;
+crystalLayer.add(sapphire);
+const sapphireEdge=torusZ(1.485,0.012,polishedSteel,256,12);
+sapphireEdge.position.z=0.03;
+crystalLayer.add(sapphireEdge);
+
+const dialLayer=makeLayer('03 / dial plate',2);
+const dial=cylinderZ(1.475,0.048,dialMaterial,256);
+dial.position.z=-0.06;
+dialLayer.add(dial);
+const dialInnerRing=torusZ(1.36,0.012,graphite,256,12);
+dialInnerRing.position.z=-0.03;
+dialLayer.add(dialInnerRing);
+const dialOuterRing=torusZ(1.43,0.009,steel,256,10);
+dialOuterRing.position.z=-0.028;
+dialLayer.add(dialOuterRing);
+const wordmark=makeText('ATELIER',0.68,0.13,'#aebbc4','500 56px Georgia,serif');
+wordmark.position.set(0,0.72,-0.026);
+dialLayer.add(wordmark);
+const subline=makeText('AUTOMATIC  /  28 JEWELS',0.75,0.07,'#6f7d88','500 22px Arial,sans-serif');
+subline.position.set(0,0.57,-0.026);
+dialLayer.add(subline);
+
+const indexLayer=makeLayer('04 / applied indices',3);
+for(let i=0;i<60;i++){
+  const a=(i/60)*Math.PI*2;
+  const major=i%5===0;
+  const marker=roundedBox(
+    major?0.038:0.014,
+    major?0.105:0.042,
+    0.022,
+    0.008,
+    major?polishedSteel:steel,
+    4
+  );
+  marker.position.set(Math.sin(a)*(major?1.285:1.32),Math.cos(a)*(major?1.285:1.32),0.006);
+  marker.rotation.z=-a;
+  indexLayer.add(marker);
+}
+for(let i=0;i<12;i++){
+  const a=(i/12)*Math.PI*2;
+  const marker=roundedBox(0.065,0.155,0.032,0.012,polishedSteel,5);
+  marker.position.set(Math.sin(a)*1.14,Math.cos(a)*1.14,0.012);
+  marker.rotation.z=-a;
+  indexLayer.add(marker);
+  const lumeStrip=roundedBox(0.019,0.075,0.008,0.003,lume,3);
+  lumeStrip.position.set(Math.sin(a)*1.14,Math.cos(a)*1.14,0.032);
+  lumeStrip.rotation.z=-a;
+  indexLayer.add(lumeStrip);
+}
+
+const subdialLayer=makeLayer('05 / chronograph counters',4);
+for(const [x,y] of [[-0.55,0.19],[0.55,0.19],[0,-0.66]]){
+  const ring=torusZ(0.255,0.015,steel,128,12);
+  ring.position.set(x,y,0.012);
+  subdialLayer.add(ring);
+  const face=cylinderZ(0.238,0.018,dialInset,96);
+  face.position.set(x,y,0.002);
+  subdialLayer.add(face);
+  const inner=torusZ(0.205,0.006,graphite,96,8);
+  inner.position.set(x,y,0.014);
+  subdialLayer.add(inner);
+  for(let i=0;i<30;i++){
+    const a=(i/30)*Math.PI*2;
+    const mark=roundedBox(0.009,0.027,0.006,0.002,steel,2);
+    mark.position.set(x+Math.sin(a)*0.18,y+Math.cos(a)*0.18,0.023);
+    mark.rotation.z=-a;
+    subdialLayer.add(mark);
+  }
+  const needle=roundedBox(0.014,0.155,0.013,0.006,handMaterial,3);
+  needle.position.set(x,y+0.065,0.033);
+  needle.rotation.z=0.26;
+  subdialLayer.add(needle);
+  addRivet(subdialLayer,x,y,0.039,0.028,polishedSteel);
+}
+
+const dateLayer=makeLayer('06 / date window',5);
+const dateFrame=roundedBox(0.30,0.20,0.035,0.025,steel,5);
+dateFrame.position.set(0.91,-0.26,0.015);
+dateLayer.add(dateFrame);
+const dateFace=roundedBox(0.25,0.15,0.018,0.018,lume,4);
+dateFace.position.set(0.91,-0.26,0.04);
+dateLayer.add(dateFace);
+const dateText=makeText('18',0.18,0.12,'#202a32','600 84px Georgia,serif');
+dateText.position.set(0.91,-0.26,0.051);
+dateLayer.add(dateText);
+
+const handsLayer=makeLayer('07 / hands',6);
+function makeHand(length,width,material,depth){
+  const shape=new THREE.Shape();
+  shape.moveTo(-width*0.35,-0.18);
+  shape.lineTo(-width*0.48,0.03);
+  shape.lineTo(-width*0.21,length*0.76);
+  shape.lineTo(0,length);
+  shape.lineTo(width*0.21,length*0.76);
+  shape.lineTo(width*0.48,0.03);
+  shape.lineTo(width*0.35,-0.18);
+  shape.closePath();
+  return new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{
+    depth,bevelEnabled:true,bevelSegments:5,steps:1,
+    bevelSize:0.012,bevelThickness:0.007,curveSegments:16
+  }),material);
+}
+const hourHandGroup=new THREE.Group();
+hourHandGroup.position.z=0.055;
+hourHandGroup.add(makeHand(0.70,0.11,graphiteDark,0.018));
+const hourFace=makeHand(0.67,0.065,polishedSteel,0.022);
+hourFace.position.z=0.02;
+hourHandGroup.add(hourFace);
+handsLayer.add(hourHandGroup);
+
+const minuteHandGroup=new THREE.Group();
+minuteHandGroup.position.z=0.085;
+minuteHandGroup.add(makeHand(1.00,0.085,graphiteDark,0.018));
+const minuteFace=makeHand(0.97,0.045,handMaterial,0.022);
+minuteFace.position.z=0.02;
+minuteHandGroup.add(minuteFace);
+handsLayer.add(minuteHandGroup);
+
+const secondsHandGroup=new THREE.Group();
+secondsHandGroup.position.z=0.115;
+const secondsNeedle=roundedBox(0.018,1.22,0.012,0.008,redAccent,4);
+secondsNeedle.position.y=0.50;
+secondsHandGroup.add(secondsNeedle);
+const counterBalance=cylinderZ(0.055,0.02,redAccent,32);
+counterBalance.position.y=-0.20;
+counterBalance.position.z=0.018;
+secondsHandGroup.add(counterBalance);
+handsLayer.add(secondsHandGroup);
+
+const pinLayer=makeLayer('08 / central pin',7);
+const centreWasher=cylinderZ(0.12,0.035,graphiteDark,96);
+centreWasher.position.z=0.02;
+pinLayer.add(centreWasher);
+const centreCap=cylinderZ(0.072,0.032,polishedSteel,96);
+centreCap.position.z=0.044;
+pinLayer.add(centreCap);
+const centreScrew=cylinderZ(0.023,0.014,darkSteel,48);
+centreScrew.position.z=0.067;
+pinLayer.add(centreScrew);
+
+// A hidden-side movement cover sits underneath the case, not in the forward front stack.
+const calibreGroup=new THREE.Group();
+watch.add(calibreGroup);
+const calibreRing=torusZ(1.18,0.04,steel,192,16);
+calibreRing.position.z=-0.51;
+calibreGroup.add(calibreRing);
+for(let i=0;i<10;i++){
+  const a=(i/10)*Math.PI*2;
+  const r=0.82;
+  const x=Math.cos(a)*r;
+  const y=Math.sin(a)*r;
+  const gear=torusZ(i%2?0.16:0.21,0.024,i%2?steel:polishedSteel,80,10);
+  gear.position.set(x,y,-0.53);
+  calibreGroup.add(gear);
+  const axle=cylinderZ(0.04,0.025,graphite,32);
+  axle.position.set(x,y,-0.55);
+  calibreGroup.add(axle);
+}
+const calibreRotor=new THREE.Mesh(new THREE.TorusGeometry(0.64,0.055,12,128,Math.PI*1.25),polishedSteel);
+calibreRotor.position.set(0.12,-0.08,-0.57);
+calibreRotor.rotation.z=-0.5;
+calibreGroup.add(calibreRotor);
+
+// Extra machined screws on the case side and small bezel details.
+const screwGroup=new THREE.Group();
+watch.add(screwGroup);
+for(let i=0;i<12;i++){
+  const a=(i/12)*Math.PI*2;
+  const x=Math.sin(a)*1.57;
+  const y=Math.cos(a)*1.57;
+  const screw=cylinderZ(0.026,0.025,polishedSteel,28);
+  screw.position.set(x,y,-0.11);
+  screwGroup.add(screw);
+  const slit=roundedBox(0.031,0.006,0.006,0.002,darkSteel,2);
+  slit.position.set(x,y,-0.094);
+  slit.rotation.z=-a;
+  screwGroup.add(slit);
+}
+
+const hourTickStart=performance.now();
+function countTriangles(root) {
+  let total=0;
+  root.traverse(object=>{
+    if(!object.isMesh || !object.geometry?.getAttribute('position'))return;
+    const geometry=object.geometry;
+    const count=geometry.index?geometry.index.count:geometry.getAttribute('position').count;
+    total+=Math.floor(count/3)*(object.isInstancedMesh?object.count:1);
+  });
+  return total;
+}
+
+function updateHands(now){
+  const date=new Date();
+  const seconds=date.getSeconds()+date.getMilliseconds()/1000;
+  const minutes=date.getMinutes()+seconds/60;
+  const hours=(date.getHours()%12)+minutes/60;
+  hourHandGroup.rotation.z=-(hours/12)*Math.PI*2;
+  minuteHandGroup.rotation.z=-(minutes/60)*Math.PI*2;
+  secondsHandGroup.rotation.z=-(seconds/60)*Math.PI*2;
+}
+
+let exploded=false;
+let isAnimating=false;
+
+function animateLayer(group,targetZ,index){
+  animate(group,{
+    z:targetZ,
+    duration:1350,
+    delay:index*58,
+    ease:'inOutCubic'
+  });
+}
+
+function setExploded(value){
+  if(isAnimating || exploded===value)return;
+  exploded=value;
+  isAnimating=true;
+  controls.autoRotate=false;
+  const ordered=[bezelLayer,crystalLayer,dialLayer,indexLayer,subdialLayer,dateLayer,handsLayer,pinLayer];
+  ordered.forEach((group,index)=>{
+    const target=BASE_LAYER_Z+(value?EXPLODE_STEP*(index+1):0);
+    animateLayer(group,target,index);
+  });
+  explodeButton.textContent=value?'Reassemble ↗':'Disassemble ↗';
+  assembleButton.textContent=value?'Assemble layers':'Assemble';
+  modeLabel.innerHTML=value?'Mode / <strong>front exploded</strong>':'Mode / <strong>assembled</strong>';
+  const state={value:0};
+  animate(state,{
+    value:1,
+    duration:1350,
+    delay:ordered.length*58,
+    ease:'outQuad',
+    onComplete:()=>{
+      isAnimating=false;
+      if(!exploded)controls.autoRotate=true;
+    }
+  });
+}
+
+explodeButton.addEventListener('click',()=>setExploded(true));
+assembleButton.addEventListener('click',()=>setExploded(false));
+
+const initialCamera=camera.position.clone();
+const initialTarget=controls.target.clone();
+resetButton.addEventListener('click',()=>{
+  if(exploded)setExploded(false);
+  controls.autoRotate=true;
+  animate(camera.position,{
+    x:initialCamera.x,y:initialCamera.y,z:initialCamera.z,
+    duration:950,ease:'inOutCubic'
+  });
+  controls.target.copy(initialTarget);
+  animate(watch,{
+    rotateX:-7.45,
+    rotateY:-13.75,
+    rotateZ:1.43,
+    duration:950,
+    ease:'inOutCubic'
+  });
+});
+
+canvas.addEventListener('dblclick',()=>{
+  controls.autoRotate=false;
+  const current=watch.rotation.y;
+  animate(watch,{rotateY:current*180/Math.PI+180,duration:1500,ease:'inOutCubic'});
+});
+
+animate('.eyebrow, h1, .desc, .specs, .actions, .hint',{
+  opacity:[0,1],
+  y:[15,0],
+  delay:stagger(85,{start:100}),
+  duration:850,
+  ease:'outCubic'
+});
+
+let lastClock=0;
+const clock=new THREE.Clock();
+function resize(){
+  const width=Math.max(1,canvas.clientWidth);
+  const height=Math.max(1,canvas.clientHeight);
+  renderer.setSize(width,height,false);
+  camera.aspect=width/height;
+  camera.updateProjectionMatrix();
+}
+const resizeObserver=new ResizeObserver(resize);
+resizeObserver.observe(canvas);
+window.addEventListener('resize',resize);
+resize();
+
+function render(){
+  requestAnimationFrame(render);
+  const now=performance.now();
+  if(now-lastClock>100){
+    updateHands(now);
+    lastClock=now;
+  }
+  controls.update();
+  renderer.render(scene,camera);
+}
+render();
+const triangleTotal=countTriangles(watch);
+document.querySelector('#polyCount').textContent=triangleTotal.toLocaleString('en-GB')+' TRIANGLES';
+loader.hidden=true;
+</script>
+</body>
+</html// Rotating crown and chronograph pushers at the right case edge.
 const crownGroup=new THREE.Group();
 watch.add(crownGroup);
 const crownBody=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.42,96,1),graphite);
